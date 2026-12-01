@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>우리 기업 서비스 · 6·7주차</title>
+<style>
+:root{--ink:#172d35;--muted:#425462;--accent:#00796d;--bg:#edf3f6;--line:#a6b7c2;--strong:#596f7d;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+a{color:#00675d;text-underline-offset:3px}
+a:focus-visible{outline:2px solid #267baa;outline-offset:3px}
+.site-header{background:var(--paper);border-bottom:1px solid var(--line)}
+.header-inner,main{max-width:1200px;margin:0 auto;padding-inline:24px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:8px 22px;flex-wrap:wrap;padding-block:17px;font-size:14px}
+.header-inner nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.header-inner nav a{color:var(--muted);text-decoration:none}
+.header-inner [aria-current]{color:var(--accent);font-weight:700}
+main{padding-block:24px 36px}
+.eyebrow{font-size:13px;color:var(--muted);margin:0 0 4px}
+h1{font-size:clamp(28px,4.7vw,42px);line-height:1.2;margin:0 0 16px;letter-spacing:-.035em}
+.progress-key{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 12px;padding:0;list-style:none}
+.progress-key li+li::before{content:"→";margin-right:10px}
+.table-shell{background:var(--paper);border:1px solid #687c89;border-radius:9px;overflow:hidden}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
+th,td{vertical-align:middle;overflow-wrap:anywhere;padding:9px 13px}
+thead th{color:#fff;background:#234554;font-size:14px}
+td+td{border-left:1px solid var(--line)}
+tr+tr td{border-top:1px solid var(--line)}
+.group th{border-top:2px solid var(--strong);padding:6px 13px;background:var(--group-bg);color:var(--group-ink)}
+tbody:first-of-type .group th{border-top:0}
+.group-0{--group-bg:#dbece9;--group-ink:#12554c}
+.group-1{--group-bg:#e1eaf7;--group-ink:#204a7a}
+.group-2{--group-bg:#eee5f7;--group-ink:#5b387b}
+.group-3{--group-bg:#f2e8d8;--group-ink:#634d2d}
+.group-4{--group-bg:#dfece0;--group-ink:#285b35}
+.count,.owner,.ref-label,.note{font-size:13px;font-weight:400}
+.count{margin-left:8px}
+.owner,.ref-label,.note{display:block;color:var(--muted)}
+.stage{display:inline-block;padding:2px 7px;border-radius:5px;font-size:13px;font-weight:700;white-space:nowrap}
+.stage-0{color:#344958;background:#e9eef2}
+.stage-1{color:#815114;background:#f7ead4}
+.stage-2{color:#145a49;background:#dcefe7}
+.stage-3{color:#553883;background:#eae2f8}
+.ref-block{padding:4px 7px;font-size:14px}
+.ref-block+.ref-block{margin-top:4px}
+.ref-block.suggested{background:#edf0f2;border-radius:4px}
+.ref-items{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0;padding:0;list-style:none}
+.mobile-label{display:none}
+@media(max-width:650px){
+.header-inner,main{padding-inline:15px}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+colgroup{display:none}
+.table-shell table,.table-shell tbody,.table-shell td,.table-shell .group th{display:block}
+.table-shell tr:not(.group){display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 11px;column-gap:7px;border-top:1px solid var(--line)}
+.table-shell tr:not(.group) td{border:0;padding:0}
+.service{grid-column:1;grid-row:1}.status{grid-column:2;grid-row:1}
+.why,.references{grid-column:1/-1;margin-top:7px}
+.mobile-label{display:block;color:var(--muted);font-size:12px}
+.ref-block{padding-inline:0}.ref-block.suggested{padding-inline:7px}
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<strong>CODEX로 만드는 문서·업무자동화 8주</strong>
+<nav aria-label="교재"><a href="https://ceo-ai.org/vibecoding/">과정 안내</a><a href="https://ceo-ai.org/vibecoding/week06.html">6주차 교재</a><span aria-current="page">우리 기업 서비스</span></nav>
+</div></header>
+<main>
+<p class="eyebrow">6·7주차 기업 프로젝트</p>
+<h1>우리 기업 서비스</h1>
+<ol class="progress-key" aria-label="진행 단계"></ol>
+<div class="table-shell">
+<table aria-label="업무 분야별 프로젝트">
+<colgroup><col style="width:25%"><col style="width:36%"><col style="width:14%"><col style="width:25%"></colgroup>
+<thead><tr><th scope="col">기업·이름 / 서비스</th><th scope="col">필요한 이유</th><th scope="col">진행 단계</th><th scope="col">참고 사례·오픈소스</th></tr></thead>
+</table>
+</div>
+</main>
+<script type="application/json" id="project-data">
+[
+  {"id":1,"group":"원가·견적","owner":"열*마을 · 황*영","title":"수입원가 정산·출고 확인","why":"재무팀과 관련 부서가 수입원가 정산에 드는 시간을 줄이고, 출고 전 거래처 여신을 확인할 수 있게 한다.","stage":0,"own":[],"teacher":[["ERPNext 수입부대비용 정산","https://docs.frappe.io/erpnext/landed-cost-voucher","수입 부대비용을 품목별로 배분하는 방식 참고"]]},
+  {"id":2,"group":"원가·견적","owner":"서*티브 · 원*민","title":"업종별 구매원가계산서","why":"직원이 여러 업종의 구매원가를 같은 기준으로 산출해 구매 가격의 경쟁력을 검토할 수 있게 한다.","stage":0,"own":[],"teacher":[["ERPNext 자재명세서","https://docs.frappe.io/erpnext/bill-of-materials","자재비와 공정비를 합산하는 구조 참고"]]},
+  {"id":3,"group":"문서·업무 흐름","owner":"서*티브 · 박*선","title":"회계 엑셀 수정본 비교","why":"회계 자료를 고칠 때 직원이 바뀐 항목을 빠르게 확인해 수정 과정에서 생기는 오류를 줄인다.","stage":0,"own":[["DiffSheets","https://www.diffsheets.com/en"],["Synkronizer 11"]],"teacher":[]},
+  {"id":4,"group":"원가·견적","owner":"삼*스템 · 김*웅","title":"품목별 견적서 자동 작성","why":"직원이 반복해서 쓰는 품목과 사양을 불러오고, 고객별 과거 견적을 찾아 새 견적서를 작성할 수 있게 한다.","stage":0,"own":[["InvoicePlane","https://github.com/InvoicePlane/InvoicePlane"],["Dolibarr","https://github.com/Dolibarr/dolibarr"],["ERPNext","https://github.com/frappe/erpnext"]],"teacher":[]},
+  {"id":5,"group":"원가·견적","owner":"코*도 · 백*철","title":"도면 기반 예상 견적","why":"도면의 치수와 사양을 바탕으로 예상 가공 견적을 내는 시간을 줄인다.","stage":0,"own":[["Paperless Parts"],["aPriori"],["Costimator"]],"teacher":[]},
+  {"id":6,"group":"시장·투자","owner":"레*운용 · 김*형","title":"관심 종목 이슈 점검","why":"직원이 여러 관심 종목에 영향을 주는 이슈를 한곳에서 빠르게 확인할 수 있게 한다.","stage":0,"own":[],"teacher":[["yfinance","https://github.com/ranaroussi/yfinance","수업용 관심 종목 시세 조회 예시"]]},
+  {"id":7,"group":"법규 조회","owner":"위*병원 · 조*권","title":"주소 기반 건축법규 조회","why":"설계 의뢰를 받을 때 주소에 해당하는 용도지역과 확인해야 할 건축법규·조례를 찾아볼 수 있게 한다.","stage":0,"own":[["토지이음","https://www.eum.go.kr/"]],"teacher":[]},
+  {"id":8,"group":"시장·투자","owner":"서*드민 · 김*우","title":"아침 증시·뉴스 브리핑","why":"전날 미국 증시와 국내 주요 뉴스를 짧게 읽고, 오늘 국내 증시에 영향을 줄 요인을 검토한다.","stage":0,"own":[["Passive","https://apps.apple.com/kr/app/id6780892954"],["트레이더하우스 모닝브리핑"],["한국주식 AI 브리핑"]],"teacher":[]},
+  {"id":9,"group":"문서·업무 흐름","owner":"세*정공 · 유*곤","title":"부서 간 업무 진행판","why":"영업·설계·생산관리·구매 담당자가 한 건의 주문이 어느 단계에 있는지 함께 확인할 수 있게 한다.","stage":0,"own":[["주노이앤씨 new ERP"]],"teacher":[]},
+  {"id":10,"group":"문서·업무 흐름","owner":"동*우드 · 황*","title":"선적서류 정보 추출·정리","why":"직원이 선적서류 사진에서 주요 항목을 표로 옮기고 입항 일정을 함께 확인할 수 있게 한다.","stage":0,"own":[],"teacher":[["EasyOCR","https://github.com/JaidedAI/EasyOCR","선적서류 사진에서 텍스트를 뽑는 첫 실험에 활용"]]},
+  {"id":11,"group":"고객 안내","owner":"법*현 · 최*석","title":"업무 분야·경력 소개 사이트","why":"고객이 제공하는 업무 분야와 담당자의 경력을 짧게 확인할 수 있게 한다.","stage":0,"own":[["Delina 소개 사이트","https://delina.esq/"]],"teacher":[]}
+]
+</script>
+<script>
+const projects = JSON.parse(document.getElementById("project-data").textContent);
+const groups = ["원가·견적", "문서·업무 흐름", "시장·투자", "법규 조회", "고객 안내"];
+const stages = ["기획 중", "개발 착수", "MVP 완성", "사용 검증"];
+const table = document.querySelector("table");
+
+function add(parent, tag, content, className) {
+  const element = document.createElement(tag);
+  if (content) element.textContent = content;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
+function addReference(cell, entries, suggested) {
+  if (!entries.length) return;
+  const block = add(cell, "div", "", suggested ? "ref-block suggested" : "ref-block");
+  add(block, "span", suggested ? "강사 추천" : "본인 제안", "ref-label");
+  const list = add(block, "ul", "", "ref-items");
+  for (const [label, url, note] of entries) {
+    const item = add(list, "li");
+    if (url?.startsWith("https://")) {
+      const link = add(item, "a", label);
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    } else {
+      add(item, "span", label);
+    }
+    if (note) add(item, "span", note, "note");
+  }
+}
+
+const key = document.querySelector(".progress-key");
+stages.forEach((name, index) => add(add(key, "li"), "span", name, "stage stage-" + index));
+
+groups.forEach((group, index) => {
+  const members = projects.filter((project) => project.group === group);
+  if (!members.length) return;
+  const body = add(table, "tbody", "", "group-" + index);
+  const heading = add(add(body, "tr", "", "group"), "th", group);
+  heading.colSpan = 4;
+  heading.scope = "rowgroup";
+  add(heading, "span", members.length + "개", "count");
+
+  for (const project of members) {
+    const row = add(body, "tr");
+    row.dataset.project = project.id;
+    const service = add(row, "td", "", "service");
+    add(service, "strong", project.title);
+    add(service, "span", project.owner, "owner");
+    const why = add(row, "td", "", "why");
+    add(why, "span", "필요한 이유", "mobile-label");
+    add(why, "span", project.why);
+    const status = add(row, "td", "", "status");
+    add(status, "span", stages[project.stage], "stage stage-" + project.stage);
+    if (project.statusNote) add(status, "span", project.statusNote, "note");
+    const cell = add(row, "td", "", "references");
+    addReference(cell, project.own, false);
+    addReference(cell, project.teacher, true);
+  }
+});
+</script>
+</body>
+</html>
