@@ -49,17 +49,31 @@ tbody:first-of-type .group th{border-top:0}
 .ref-block.suggested{background:#edf0f2;border-radius:4px}
 .ref-items{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0;padding:0;list-style:none}
 .mobile-label{display:none}
-@media(max-width:650px){
-.header-inner,main{padding-inline:15px}
-thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-colgroup{display:none}
-.table-shell table,.table-shell tbody,.table-shell td,.table-shell .group th{display:block}
-.table-shell tr:not(.group){display:grid;grid-template-columns:minmax(0,1fr) auto;padding:10px 11px;column-gap:7px;border-top:1px solid var(--line)}
-.table-shell tr:not(.group) td{border:0;padding:0}
-.service{grid-column:1;grid-row:1}.status{grid-column:2;grid-row:1}
-.why,.references{grid-column:1/-1;margin-top:7px}
-.mobile-label{display:block;color:var(--muted);font-size:12px}
-.ref-block{padding-inline:0}.ref-block.suggested{padding-inline:7px}
+.group-6{--group-bg:#e4e9ef;--group-ink:#344958}
+.status .note{margin-top:6px;line-height:1.55}
+.service strong{font-size:17px;line-height:1.4}
+@media(max-width:900px){
+  .header-inner,main{padding-inline:clamp(14px,3vw,24px)}
+  .header-inner{gap:6px 18px;padding-block:12px}
+  .header-inner nav{gap:6px 16px}
+  .progress-key{gap:4px 6px}
+  .progress-key li+li::before{margin-right:6px}
+  .table-shell{background:none;border:0;border-radius:0;overflow:visible}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  colgroup{display:none}
+  .table-shell table,.table-shell tbody,.table-shell tr,.table-shell td,.table-shell .group th{display:block;width:100%}
+  .table-shell tbody+tbody{margin-top:24px}
+  .table-shell .group th{padding:8px 12px;border:0;border-left:4px solid var(--group-ink)}
+  tr[data-project]{margin-top:8px;padding:15px 16px;background:var(--paper);border:1px solid #c3cfd5;border-radius:8px}
+  .table-shell tr[data-project] td{border:0;padding:0}
+  .table-shell .service strong{display:block;font-size:19px}
+  .owner{margin-top:2px}
+  .why,.status,.references{margin-top:12px}
+  .why,.status .note{font-size:15px}
+  .mobile-label{display:block;font-size:12px;color:var(--muted);font-weight:700}
+  .ref-block{padding:0}.ref-block.suggested{padding:6px 8px}
+  .ref-items{gap:3px 12px}
+  .table-shell .references:empty{display:none}
 }
 </style>
 </head>
@@ -74,7 +88,7 @@ colgroup{display:none}
 <ol class="progress-key" aria-label="진행 단계"></ol>
 <div class="table-shell">
 <table aria-label="업무 분야별 프로젝트">
-<colgroup><col style="width:25%"><col style="width:36%"><col style="width:14%"><col style="width:25%"></colgroup>
+<colgroup><col style="width:22%"><col style="width:29%"><col style="width:25%"><col style="width:24%"></colgroup>
 <thead><tr><th scope="col">기업·이름 / 서비스</th><th scope="col">필요한 이유</th><th scope="col">진행 단계</th><th scope="col">참고 사례·오픈소스</th></tr></thead>
 </table>
 </div>
