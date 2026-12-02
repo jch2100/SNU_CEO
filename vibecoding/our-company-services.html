@@ -82,23 +82,26 @@ colgroup{display:none}
 <script type="application/json" id="project-data">
 [
   {"id":1,"group":"원가·견적","owner":"열*마을 · 황*영","title":"수입원가 정산·출고 확인","why":"재무팀과 관련 부서가 수입원가 정산에 드는 시간을 줄이고, 출고 전 거래처 여신을 확인할 수 있게 한다.","stage":0,"own":[],"teacher":[["ERPNext 수입부대비용 정산","https://docs.frappe.io/erpnext/landed-cost-voucher","수입 부대비용을 품목별로 배분하는 방식 참고"]]},
-  {"id":2,"group":"원가·견적","owner":"서*티브 · 원*민","title":"업종별 구매원가계산서","why":"직원이 여러 업종의 구매원가를 같은 기준으로 산출해 구매 가격의 경쟁력을 검토할 수 있게 한다.","stage":0,"own":[],"teacher":[["ERPNext 자재명세서","https://docs.frappe.io/erpnext/bill-of-materials","자재비와 공정비를 합산하는 구조 참고"]]},
-  {"id":3,"group":"문서·업무 흐름","owner":"서*티브 · 박*선","title":"회계 엑셀 수정본 비교","why":"회계 자료를 고칠 때 직원이 바뀐 항목을 빠르게 확인해 수정 과정에서 생기는 오류를 줄인다.","stage":0,"own":[["DiffSheets","https://www.diffsheets.com/en"],["Synkronizer 11"]],"teacher":[]},
-  {"id":4,"group":"원가·견적","owner":"삼*스템 · 김*웅","title":"품목별 견적서 자동 작성","why":"직원이 반복해서 쓰는 품목과 사양을 불러오고, 고객별 과거 견적을 찾아 새 견적서를 작성할 수 있게 한다.","stage":0,"own":[["InvoicePlane","https://github.com/InvoicePlane/InvoicePlane"],["Dolibarr","https://github.com/Dolibarr/dolibarr"],["ERPNext","https://github.com/frappe/erpnext"]],"teacher":[]},
-  {"id":5,"group":"원가·견적","owner":"코*도 · 백*철","title":"도면 기반 예상 견적","why":"도면의 치수와 사양을 바탕으로 예상 가공 견적을 내는 시간을 줄인다.","stage":0,"own":[["Paperless Parts"],["aPriori"],["Costimator"]],"teacher":[]},
+  {"id":2,"group":"원가·견적","owner":"서*티브 · 원*민","title":"업종별 자동견적","why":"직원이 공정별 작업시간과 운송조건을 입력해 예상 가공비와 물류비를 계산한다.","stage":2,"own":[],"teacher":[["ERPNext 자재명세서","https://docs.frappe.io/erpnext/bill-of-materials","자재비와 공정비를 합산하는 구조 참고"]],"statusNote":"엑셀 견적서 11종 제작. 작업시간·운송조건을 바꾸면 비용이 다시 계산됐다. 가상 품목의 손계산 대조는 다음 시험이다."},
+  {"id":3,"group":"문서·업무 흐름","owner":"서*티브 · 박*선","title":"재무제표 변경 비교","why":"회계 자료를 고칠 때 직원이 바뀐 항목을 빠르게 확인해 수정 과정에서 생기는 오류를 줄인다.","stage":1,"own":[["DiffSheets","https://www.diffsheets.com/en"],["Synkronizer 11"],["SheetJS CE · 시험"],["Daff · 시험"]],"teacher":[],"statusNote":"가상 엑셀에서 위치만 바뀐 행을 제외하고 금액 변경을 찾았다. 매핑이 모호한 행은 계산을 보류했다."},
+  {"id":4,"group":"원가·견적","owner":"삼*스템 · 김*웅","title":"품목별 견적서 자동 작성","why":"직원이 반복해서 쓰는 품목과 사양을 불러오고, 고객별 과거 견적을 찾아 새 견적서를 작성할 수 있게 한다.","stage":2,"own":[["InvoicePlane","https://github.com/InvoicePlane/InvoicePlane"],["Dolibarr","https://github.com/Dolibarr/dolibarr"],["ERPNext","https://github.com/frappe/erpnext"]],"teacher":[],"statusNote":"설비 두 건을 수정해 고객용 PDF로 출력했다. 첫 시험 판정은 일부 성공이며 필수 부속품과 신규 직원 사용성은 확인 전이다."},
+  {"id":5,"group":"원가·견적","owner":"코*도 · 백*철","title":"밸브 도면 견적 도우미","why":"누락된 도면을 찾고 국내·중국 소재비와 가공비를 비교한다.","stage":1,"own":[["Paperless Parts"],["aPriori"],["Costimator"],["pdfplumber · 사용"],["Docling · 시험"]],"teacher":[],"statusNote":"가상 PDF 3장 중 2장을 품목에 연결했고 오연결은 없었다. 실제 거래처 도면은 시험 전이다."},
   {"id":6,"group":"시장·투자","owner":"레*운용 · 김*형","title":"관심 종목 이슈 점검","why":"직원이 여러 관심 종목에 영향을 주는 이슈를 한곳에서 빠르게 확인할 수 있게 한다.","stage":0,"own":[],"teacher":[["yfinance","https://github.com/ranaroussi/yfinance","수업용 관심 종목 시세 조회 예시"]]},
-  {"id":7,"group":"법규 조회","owner":"위*병원 · 조*권","title":"주소 기반 건축법규 조회","why":"설계 의뢰를 받을 때 주소에 해당하는 용도지역과 확인해야 할 건축법규·조례를 찾아볼 수 있게 한다.","stage":0,"own":[["토지이음","https://www.eum.go.kr/"]],"teacher":[]},
-  {"id":8,"group":"시장·투자","owner":"서*드민 · 김*우","title":"아침 증시·뉴스 브리핑","why":"전날 미국 증시와 국내 주요 뉴스를 짧게 읽고, 오늘 국내 증시에 영향을 줄 요인을 검토한다.","stage":0,"own":[["Passive","https://apps.apple.com/kr/app/id6780892954"],["트레이더하우스 모닝브리핑"],["한국주식 AI 브리핑"]],"teacher":[]},
-  {"id":9,"group":"문서·업무 흐름","owner":"세*정공 · 유*곤","title":"부서 간 업무 진행판","why":"영업·설계·생산관리·구매 담당자가 한 건의 주문이 어느 단계에 있는지 함께 확인할 수 있게 한다.","stage":0,"own":[["주노이앤씨 new ERP"]],"teacher":[]},
+  {"id":7,"group":"법규 조회","owner":"위*병원 · 조*권","title":"건축 상담용 3D 배치안 비교","why":"건축사가 현장 조건별 배치안을 비교하고 선택한 안과 상담 기록을 후속 업무에 활용한다.","stage":1,"own":[["토지이음","https://www.eum.go.kr/"],["Three.js · 채택"]],"teacher":[],"statusNote":"가상 대지 두 곳을 전환해 형상·층수·설명이 복원됐다. 실제 대지 조건으로 배치안 5개를 만드는 기능은 검증 전이다."},
+  {"id":8,"group":"시장·투자","owner":"서*드민 · 김*우","title":"오전 8시 30분 증시 브리핑","why":"전날 미국 증시와 국내 주요 뉴스를 짧게 읽고, 오늘 국내 증시에 영향을 줄 요인을 검토한다.","stage":1,"own":[["Passive","https://apps.apple.com/kr/app/id6780892954"],["트레이더하우스 모닝브리핑"],["한국주식 AI 브리핑"],["feedparser · 채택"]],"teacher":[],"statusNote":"가상 기사 파싱을 시험하고 실제 뉴스 브리핑을 채팅에서 읽었다. 자동 수집과 예약 발송은 시험 전이다."},
+  {"id":9,"group":"문서·업무 흐름","owner":"세*정공 · 유*곤","title":"프로젝트 현황 대시보드","why":"영업·설계·생산관리·구매 담당자가 한 건의 주문이 어느 단계에 있는지 함께 확인할 수 있게 한다.","stage":1,"own":[["주노이앤씨 new ERP"],["ERPNext · 선정"],["Frappe Framework · 선정"]],"teacher":[],"statusNote":"빈 목록과 샘플 목록 표시를 확인했다. PC 재시작 후 ERPNext에 프로젝트 한 건이 등록되는지 시험할 예정이다."},
   {"id":10,"group":"문서·업무 흐름","owner":"동*우드 · 황*","title":"선적서류 정보 추출·정리","why":"직원이 선적서류 사진에서 주요 항목을 표로 옮기고 입항 일정을 함께 확인할 수 있게 한다.","stage":0,"own":[],"teacher":[["EasyOCR","https://github.com/JaidedAI/EasyOCR","선적서류 사진에서 텍스트를 뽑는 첫 실험에 활용"]]},
   {"id":11,"group":"고객 안내","owner":"법*현 · 최*석","title":"업무 분야·경력 소개 사이트","why":"고객이 제공하는 업무 분야와 담당자의 경력을 짧게 확인할 수 있게 한다.","stage":0,"own":[["Delina 소개 사이트","https://delina.esq/"]],"teacher":[]},
   {"id":12,"group":"원가·견적","owner":"나*씨 · 이*빈","title":"업체별 견적서 취합·단가 조회","why":"여러 업체의 견적서를 자사 양식에 한 번에 모으고 과거 단가를 쉽게 찾아 견적 작성 시간을 줄인다.","stage":0,"own":[["이카운트"],["얼마에요"]],"teacher":[]},
-  {"id":13,"group":"마케팅·경쟁사 분석","owner":"비*즈 · 김*리","title":"공간 대여 경쟁사 광고 비교","why":"주변 경쟁업체와 자사의 홈페이지·유튜브·인스타그램·네이버·블로그 공개 홍보 내용을 매주 비교해 채널별 강점과 개선점을 파악한다.","stage":0,"own":[],"teacher":[["Google 광고 투명성 센터","https://adstransparency.google.com/?region=anywhere","Google·유튜브 광고 사례 확인에 활용"]]}
+  {"id":13,"group":"마케팅·경쟁사 분석","owner":"비*즈 · 김*리","title":"주간 경쟁업체 비교","why":"주변 경쟁업체 5곳의 가격·서비스·광고 변화를 비교해 이번 주 광고를 정한다.","stage":1,"own":[["Streamlit · 시험"]],"teacher":[["Google 광고 투명성 센터","https://adstransparency.google.com/?region=anywhere","Google·유튜브 광고 사례 확인에 활용"]],"statusNote":"가상 업체 3곳 중 바뀐 2곳의 변경 전후와 출처를 확인했다. 실제 업체 비교와 도구 최종 채택은 다음 단계다."},
+  {"id":14,"group":"개인 도구","owner":"메*리아 · 이*성","title":"포커 액션 도우미","why":"카드와 베팅 순서를 입력해 행동을 비교하고 판을 저장해 다시 살펴본다.","stage":2,"statusNote":"가상 판에서 입력·추천·저장·복원을 시험했다. 실제 사용자가 제한 시간 안에 마치는지는 확인 전이다.","own":[["PokerKit · 사용"]],"teacher":[]},
+  {"id":15,"group":"시장·투자","owner":"T*션 · 최*석","title":"TIGER 200 투자 노트","why":"종가·평균과 관심 가격, 관련 뉴스를 한 화면에서 확인한다.","stage":1,"statusNote":"기존 앱의 차트 전환·관심 가격 복원·뉴스 표시를 확인했다. 새 Chart.js 시험 결과는 아직 기록되지 않았다.","own":[["Chart.js · 시험 예정","https://github.com/chartjs/Chart.js"]],"teacher":[]},
+  {"id":16,"group":"고객 안내","owner":"미*의원 · 이*숙","title":"병원 홈페이지 이벤트 배너 도우미","why":"직원과 원장이 이벤트 배너와 상세 문구를 준비해 홈페이지 제작사에 전달한다.","stage":1,"statusNote":"가상 배너 PNG의 작은 화면 가독성을 확인했다. 실제 배너 문구 검토와 직원용 저장 기능은 남아 있다.","own":[["GrapesJS · 채택"]],"teacher":[]}
 ]
 </script>
 <script>
 const projects = JSON.parse(document.getElementById("project-data").textContent);
-const groups = ["원가·견적", "문서·업무 흐름", "시장·투자", "법규 조회", "고객 안내", "마케팅·경쟁사 분석"];
+const groups = ["원가·견적", "문서·업무 흐름", "시장·투자", "법규 조회", "고객 안내", "마케팅·경쟁사 분석", "개인 도구"];
 const stages = ["기획 중", "개발 착수", "MVP 완성", "사용 검증"];
 const table = document.querySelector("table");
 
