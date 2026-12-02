@@ -35,6 +35,7 @@ tbody:first-of-type .group th{border-top:0}
 .group-2{--group-bg:#eee5f7;--group-ink:#5b387b}
 .group-3{--group-bg:#f2e8d8;--group-ink:#634d2d}
 .group-4{--group-bg:#dfece0;--group-ink:#285b35}
+.group-5{--group-bg:#f8e5ea;--group-ink:#7c3650}
 .count,.owner,.ref-label,.note{font-size:13px;font-weight:400}
 .count{margin-left:8px}
 .owner,.ref-label,.note{display:block;color:var(--muted)}
@@ -90,12 +91,14 @@ colgroup{display:none}
   {"id":8,"group":"시장·투자","owner":"서*드민 · 김*우","title":"아침 증시·뉴스 브리핑","why":"전날 미국 증시와 국내 주요 뉴스를 짧게 읽고, 오늘 국내 증시에 영향을 줄 요인을 검토한다.","stage":0,"own":[["Passive","https://apps.apple.com/kr/app/id6780892954"],["트레이더하우스 모닝브리핑"],["한국주식 AI 브리핑"]],"teacher":[]},
   {"id":9,"group":"문서·업무 흐름","owner":"세*정공 · 유*곤","title":"부서 간 업무 진행판","why":"영업·설계·생산관리·구매 담당자가 한 건의 주문이 어느 단계에 있는지 함께 확인할 수 있게 한다.","stage":0,"own":[["주노이앤씨 new ERP"]],"teacher":[]},
   {"id":10,"group":"문서·업무 흐름","owner":"동*우드 · 황*","title":"선적서류 정보 추출·정리","why":"직원이 선적서류 사진에서 주요 항목을 표로 옮기고 입항 일정을 함께 확인할 수 있게 한다.","stage":0,"own":[],"teacher":[["EasyOCR","https://github.com/JaidedAI/EasyOCR","선적서류 사진에서 텍스트를 뽑는 첫 실험에 활용"]]},
-  {"id":11,"group":"고객 안내","owner":"법*현 · 최*석","title":"업무 분야·경력 소개 사이트","why":"고객이 제공하는 업무 분야와 담당자의 경력을 짧게 확인할 수 있게 한다.","stage":0,"own":[["Delina 소개 사이트","https://delina.esq/"]],"teacher":[]}
+  {"id":11,"group":"고객 안내","owner":"법*현 · 최*석","title":"업무 분야·경력 소개 사이트","why":"고객이 제공하는 업무 분야와 담당자의 경력을 짧게 확인할 수 있게 한다.","stage":0,"own":[["Delina 소개 사이트","https://delina.esq/"]],"teacher":[]},
+  {"id":12,"group":"원가·견적","owner":"나*씨 · 이*빈","title":"업체별 견적서 취합·단가 조회","why":"여러 업체의 견적서를 자사 양식에 한 번에 모으고 과거 단가를 쉽게 찾아 견적 작성 시간을 줄인다.","stage":0,"own":[["이카운트"],["얼마에요"]],"teacher":[]},
+  {"id":13,"group":"마케팅·경쟁사 분석","owner":"비*즈 · 김*리","title":"공간 대여 경쟁사 광고 비교","why":"주변 경쟁업체와 자사의 홈페이지·유튜브·인스타그램·네이버·블로그 공개 홍보 내용을 매주 비교해 채널별 강점과 개선점을 파악한다.","stage":0,"own":[],"teacher":[["Google 광고 투명성 센터","https://adstransparency.google.com/?region=anywhere","Google·유튜브 광고 사례 확인에 활용"]]}
 ]
 </script>
 <script>
 const projects = JSON.parse(document.getElementById("project-data").textContent);
-const groups = ["원가·견적", "문서·업무 흐름", "시장·투자", "법규 조회", "고객 안내"];
+const groups = ["원가·견적", "문서·업무 흐름", "시장·투자", "법규 조회", "고객 안내", "마케팅·경쟁사 분석"];
 const stages = ["기획 중", "개발 착수", "MVP 완성", "사용 검증"];
 const table = document.querySelector("table");
 
