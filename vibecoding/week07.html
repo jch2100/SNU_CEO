@@ -40,6 +40,7 @@
 <li>아래 설치 요청을 복사해 프로젝트 채팅에서 보냅니다. 같은 이름의 스킬이 이미 있다면 설치 위치를 먼저 확인합니다.</li>
 </ol>
 <div class="prompt-box"><div class="prompt-head"><span>설치 요청 · 6주차 프로젝트에서</span><button class="copy-button" type="button">복사</button></div><pre>이 폴더의 my-service-pm.zip을 풀어서 이 프로젝트의 .agents/skills/my-service-pm 폴더에 설치해줘. 설치 위치에 SKILL.md와 references 폴더가 있는지 확인해줘. 같은 이름의 스킬이 있으면 덮어쓰기 전에 알려줘.</pre></div>
+<details><summary>설치 요청이 실패했거나 목록에 스킬이 없나요?</summary><ol><li>파일 탐색기에서 <code>my-service-pm.zip</code>을 오른쪽 클릭하고 <strong>모두 압축 풀기</strong>를 선택합니다.</li><li>풀린 폴더를 열어 <code>SKILL.md</code>와 <code>references</code>가 함께 보이는 곳까지 들어갑니다. 한 단계 위로 올라가 두 항목을 담은 <code>my-service-pm</code> 폴더를 복사합니다.</li><li>내 6주차 프로젝트 안에 <code>.agents</code> 폴더를 만들고 그 안에 <code>skills</code> 폴더를 만듭니다. 이미 있는 폴더는 그대로 엽니다. <code>skills</code> 안에 복사한 폴더를 붙여 넣습니다. 같은 이름이 이미 있으면 덮어쓰기 전에 강사와 위치를 확인합니다.</li><li>프로젝트에서 <code>.agents → skills → my-service-pm</code>으로 들어갔을 때 바로 <code>SKILL.md</code>가 보이면 아래 설치 확인으로 돌아갑니다.</li></ol></details>
 <p><strong>설치 확인</strong>　같은 프로젝트에서 새 채팅을 열고 입력창에 <code>$</code>를 입력합니다. 목록에 <code>my-service-pm</code>이 보이면 아래 명령을 보냅니다. 목록에 없으면 프로젝트 폴더와 설치 경로를 확인한 뒤 같은 프로젝트를 다시 열어 봅니다.</p>
 <div class="prompt-box"><div class="prompt-head"><span>첫 시작 · 같은 프로젝트의 새 채팅에서</span><button class="copy-button" type="button">복사</button></div><pre>$my-service-pm 시작</pre></div>
 <div class="checklist"><label><input data-check="w7-start" type="checkbox"><span>응답에 내 서비스의 지난 기록과 현재 위치, 지금 보낼 말이 나왔다.</span></label></div>
@@ -52,7 +53,8 @@
 <div class="download-row"><a class="button" download href="assets/week07/yeoul-ledger.xlsx">가상 장부 다운로드</a><a class="button" download href="assets/week07/yeoul-demo.zip">시연 앱 ZIP 다운로드</a></div>
 <p>Windows에서 시연 앱 ZIP을 풀고 <code>Start.cmd</code>를 엽니다. 처음에는 팀장과 직원 계정에 서로 다른 12자 이상 암호를 설정합니다. 실행 창이 설치 명령을 보여주면 같은 폴더에서 그 명령을 실행한 뒤 <code>Start.cmd</code>를 다시 엽니다. 시연용 암호만 사용하세요.</p>
 </details>
-<div class="prompt-box"><div class="prompt-head"><span>시연용 명령 · 여울기공 프로젝트에서</span><button class="copy-button" type="button">복사</button></div><pre>과거 장부를 한 번만 반영하고 원래 월별 금액대로 다시 꺼내려고 해. 성공 기준을 정하고 현재 앱에서 확인할 순서를 알려줘.</pre></div>
+<div class="prompt-box"><div class="prompt-head"><span>시연용 명령 · 여울기공 프로젝트에서</span><button class="copy-button" type="button">복사</button></div><pre>강사 시연용이야. 지금 열린 프로젝트가 여울기공 시연 앱인지 먼저 확인해줘. 다른 프로젝트이거나 확인하기 어려우면 여기서 멈춰줘.
+과거 장부를 한 번만 반영하고 원래 월별 금액대로 다시 꺼내려고 해. 성공 기준을 정하고 현재 앱에서 확인할 순서를 알려줘.</pre></div>
 <ol>
 <li>팀장 <code>lead</code>로 로그인해 <strong>엑셀 장부 → 반영 전 확인</strong>을 누릅니다. 빈 장부의 미리보기에는 신규 견적 54건, 매출 38건이 표시됩니다.</li>
 <li><strong>확인한 장부 반영</strong> 후 같은 파일을 다시 선택합니다. 신규 0건, 중복 견적 54건·매출 38건이면 통과입니다. 이미 반영된 앱은 처음부터 중복으로 표시됩니다.</li>
@@ -63,7 +65,8 @@
 <section class="chapter" id="access">
 <p class="section-kicker">강사 시연 · 전달과 보안</p>
 <h2>견적을 발행하는 직원에게 전체 장부도 필요할까?</h2>
-<div class="prompt-box"><div class="prompt-head"><span>시연용 명령 · 여울기공의 권한 확인</span><button class="copy-button" type="button">복사</button></div><pre>여울기공 직원은 견적을 발행하고 팀장만 전체 장부를 반출해야 해. 내장 보안 가이드에서 허용·거절·회수 시험 순서를 안내해줘.</pre></div>
+<div class="prompt-box"><div class="prompt-head"><span>시연용 명령 · 여울기공의 권한 확인</span><button class="copy-button" type="button">복사</button></div><pre>강사 시연용이야. 지금 열린 프로젝트가 여울기공 시연 앱인지 먼저 확인해줘. 다른 프로젝트이거나 확인하기 어려우면 여기서 멈춰줘.
+여울기공 직원은 견적을 발행하고 팀장만 전체 장부를 반출해야 해. 내장 보안 가이드에서 허용·거절·회수 시험 순서를 안내해줘.</pre></div>
 <p>팀장으로는 엑셀을 내려받습니다. 비공개 창에서 <code>sales1</code>로 로그인하면 견적 화면을 쓸 수 있습니다. 같은 창에서 <code>http://127.0.0.1:8770/ledger</code>를 열면 팀장 전용이라는 메시지가 나옵니다.</p>
 <p><a href="assets/week07/security.html">보안 실습 가이드 ②</a>의 계정 중지를 시험용 직원에게 적용합니다. 열린 직원 창에서 다시 접근할 수 있는지, 팀장은 계속 접근할 수 있는지 확인합니다. 시험 후 계정을 재허용하고 직원이 새로 로그인할 수 있는지 봅니다.</p>
 <p class="aside-note">내 서비스로 돌아가면 전달할 내용에 맞게 한 가지만 고릅니다. 파일을 건네면 가이드 ①, 앱에서 역할을 나누면 ②, 다른 기기에서 사내 앱을 열면 ③을 봅니다.</p>
@@ -80,7 +83,10 @@
 <p class="section-kicker">개인 실습 · 보완과 검수</p>
 <h2>가상 예시 한 건으로 현재 결과를 확인합니다</h2>
 <div class="prompt-box"><div class="prompt-head"><span>변경 전 확인 · 기대 결과와 실제 결과</span><button class="copy-button" type="button">복사</button></div><pre>그 기준으로 가상 자료 한 건을 확인해줘. 기대 결과와 현재 결과를 보여주고, 차이가 있으면 먼저 손볼 곳 한 가지를 제안해줘.</pre></div>
-<p>직접 볼 수 있다면 화면이나 결과 파일을 엽니다. 기준을 충족하면 그 근거를 적고 넘어갑니다. 수정할 내용에 동의했다면 다음 요청을 보냅니다.</p>
+<details><summary>앱은 내 컴퓨터에서 열리는데 PM이 실행하지 못하나요?</summary><p>PM에게 “내 화면에서 어떤 버튼을 누르고 무엇을 보면 되는지 한 단계만 알려줘”라고 보냅니다. 직접 가상 자료 한 건을 넣고 화면에 나온 값이나 오류 문구를 적습니다. 아래 대괄호를 내 결과로 바꿔 보냅니다.</p>
+<div class="prompt-box"><div class="prompt-head"><span>직접 실행한 결과 전달</span><button class="copy-button" type="button">복사</button></div><pre>내가 직접 시험했어. 입력은 [가상 자료], 기대한 결과는 [기대값], 화면에 나온 결과는 [실제 값 또는 오류 문구]야. 학습자가 확인한 결과로 기록하고 다음 행동 한 가지를 알려줘.</pre></div>
+<p>예를 들어 12,000원짜리 두 개를 입력했는데 합계가 12,002원이라면 두 금액을 모두 적습니다. 화면이 열리지 않았다면 멈춘 곳과 오류만 적고 결과는 미확인으로 남깁니다.</p></details>
+<p>기대 결과와 같으면 근거를 기록하고 마무리로 갑니다. 차이가 있고 수정할 내용에 동의했다면 다음 요청을 보냅니다.</p>
 <div class="prompt-box"><div class="prompt-head"><span>보완 후 재검수 · 같은 가상 예시</span><button class="copy-button" type="button">복사</button></div><pre>방금 정한 한 가지만 보완하고 같은 가상 자료로 다시 시험해줘. 기대 결과, 바꾸기 전과 바꾼 후의 결과, 여전히 확인할 일을 기록해줘.</pre></div>
 <div class="callout info"><p><strong>실행할 파일이 없다면</strong>　지난 보고에서 확인한 일은 ‘지난 기록’으로 남깁니다. 실행 결과는 ‘미확인’으로 적고 다음에 가져올 파일이나 실행할 명령 한 가지를 정한 뒤 마무리로 이동합니다.</p></div>
 <div class="checklist"><label><input data-check="w7-verify" type="checkbox"><span>가상 예시 결과와 통과·보완 필요 여부를 확인했거나, 미확인 사유와 다음 시험을 정했다.</span></label></div>
