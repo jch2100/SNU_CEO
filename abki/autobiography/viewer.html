@@ -83,6 +83,7 @@
       transition: background .2s ease, border-color .2s ease;
     }
     #openBook:hover { background: rgba(255, 255, 255, .15); border-color: var(--brass); }
+    .intro-back { display: flex; width: fit-content; min-height: 44px; align-items: center; margin: 8px auto 0; color: inherit; text-decoration: none; font-size: 13px; }
 
     #scene { display: none; height: 100vh; height: 100dvh; min-height: 0; }
     #scene.active {
@@ -104,6 +105,8 @@
     header a { min-height: 44px; display: inline-flex; align-items: center; justify-self: start; color: inherit; text-decoration: none; font-size: 14px; }
     header strong { font-family: "Noto Serif KR", Batang, serif; font-size: 18px; text-align: center; }
     #bookAuthor { justify-self: end; color: rgba(255, 255, 255, .67); font-size: 14px; }
+    #scene.quiet-reading header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+    #scene.quiet-reading #bookTitle { grid-column: 2; }
     main { min-height: 0; height: auto; display: grid; place-items: center; padding: 26px 12px 92px; overflow: hidden; }
     #book { margin: auto; }
 
@@ -404,14 +407,14 @@
     function newContentPage(section, continuation) {
       const { page, inner } = makePage();
       const body = element("div", "body-copy");
-      if (continuation) {
-        body.appendChild(element("p", "section-continuation", section.title));
-      } else {
+      if (!continuation) {
           const title = element("h2", `section-title${isPartTitle(section.title) ? " part" : ""}`, section.title);
           body.append(
             element("p", "section-kicker", "LIFE STORY"),
             title
           );
+      } else if (!bookData.quietReading) {
+        body.appendChild(element("p", "section-continuation", section.title));
       }
       inner.append(body, element("span", "page-num", String(contentPageNumber++)));
         return { page, inner, body, blockCount: 0 };
@@ -712,6 +715,12 @@
           backLink.textContent = "← 1기 수료 기념관";
         }
         bookData = await loadProtectedBook();
+        if (bookData.quietReading) {
+          const backLink = document.getElementById("backLink");
+          backLink.classList.add("intro-back");
+          document.querySelector(".intro-wrap").appendChild(backLink);
+          document.getElementById("scene").classList.add("quiet-reading");
+        }
         document.title = `${bookData.title} — ${bookData.author}`;
         document.getElementById("introCover").src = bookData.cover;
         document.getElementById("introCover").alt = `${bookData.title} 표지`;
