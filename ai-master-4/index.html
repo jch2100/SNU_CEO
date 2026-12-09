@@ -1,0 +1,1908 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>경영자를 위한 AI 마스터 4기</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231A1A1A%27%2F%3E%3Crect%20x%3D%277%27%20y%3D%2710%27%20width%3D%2718%27%20height%3D%273%27%20rx%3D%271.5%27%20fill%3D%27%23B85C38%27%2F%3E%3Crect%20x%3D%277%27%20y%3D%2716%27%20width%3D%2718%27%20height%3D%272.5%27%20rx%3D%271.25%27%20fill%3D%27%23C9C6BE%27%2F%3E%3Crect%20x%3D%277%27%20y%3D%2721%27%20width%3D%2711%27%20height%3D%272.5%27%20rx%3D%271.25%27%20fill%3D%27%23C9C6BE%27%2F%3E%3C%2Fsvg%3E">
+<style>
+:root {
+  --bg: #FAFAF7;
+  --ink: #1A1A1A;
+  --ink-soft: #4F4E4A;
+  --ink-faint: #8A877F;
+  --card: #1A1A1A;
+  --card-ink: #FAFAF7;
+  --card-soft: #C9C6BE;
+  --accent: #B85C38;
+  --surface: #FFFFFF;
+  --line: #DCD9D0;
+  --fs: 1;
+}
+:root[data-theme="dark"] {
+  --bg: #121210;
+  --ink: #F3EFE7;
+  --ink-soft: #B6B2A8;
+  --ink-faint: #7C786E;
+  --card: #1F1F1B;
+  --card-ink: #FFFFFF;
+  --card-soft: #C3BFB5;
+  --accent: #E2C173;
+  --surface: #1A1A17;
+  --line: #302F29;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121210;
+    --ink: #F3EFE7;
+    --ink-soft: #B6B2A8;
+    --ink-faint: #7C786E;
+    --card: #1F1F1B;
+    --card-ink: #FFFFFF;
+    --card-soft: #C3BFB5;
+    --accent: #E2C173;
+    --surface: #1A1A17;
+    --line: #302F29;
+  }
+}
+/* ============================================================
+   강의 웹교재 — 디자인 시스템
+   색상 값은 page.html.j2 상단에서 :root 변수로 주입됩니다.
+   (content/config.yml 의 theme: / dark: 블록으로 덮어쓸 수 있음)
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+               Pretendard, "Pretendard Variable", "Noto Sans KR",
+               "Malgun Gothic", "맑은 고딕", Roboto, sans-serif;
+  font-size: calc(17px * var(--fs));
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+  word-break: keep-all;      /* 한글 단어 중간에서 줄이 끊기지 않게 */
+  overflow-wrap: anywhere;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ── 스크롤 진행바 ──────────────────────────────────────── */
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 30;
+  background: transparent;
+  pointer-events: none;
+}
+.progress > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+
+/* ── 상단 알약 탭 ───────────────────────────────────────── */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+.topbar::after {
+  content: "";
+  display: block;
+  height: 16px;
+  background: transparent;
+}
+
+.site-title {
+  margin: 0 0 8px;
+  padding: 0 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+.tabs-wrap { position: relative; max-width:720px; margin:auto; padding:0 16px }
+.topbar .tabs-wrap summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:10px 14px; font-size:1rem; font-weight:700; min-height:48px; border:1px solid var(--line); border-radius:12px; background:var(--surface); cursor:pointer }
+.tabs-wrap summary::-webkit-details-marker { display:none }
+.pick {font-size:.83rem;white-space:nowrap;color:var(--ink-soft)}
+.pick:after { content:" ▾" }
+.tabs-wrap[open] .pick:after {content:" ▴"}
+.topbar .tabs { position:absolute; top:100%; left:16px; right:16px; display:grid; padding:6px; max-height:65vh; overflow:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 16px #0001; gap:4px }
+.tabs .pill { width:100%; text-align:left; justify-content:flex-start; border-radius:8px; min-height:48px; font-size:1rem; white-space:normal }
+.tabs-wrap::after {display:none}
+.tabs .pill {transition:none}
+.topbar .tabs-wrap .tabs { max-height:calc(100dvh - 112px); overscroll-behavior:contain; overflow-anchor:none }
+.tabs .pill.is-read::after {display:none}
+main {overflow-anchor:none}
+.pager-btn[hidden]{display:none}
+.day .toc {padding:0; border:none; background:transparent; margin:0 0 16px}
+.day .toc-label {display:none}
+.day .toc ol {display:flex;flex-wrap:wrap; gap:4px 16px; padding:0; list-style:none;counter-reset:steps}
+.day .toc li {margin:0;counter-increment:steps}
+.day .toc a {display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.92rem}
+.day .toc a:before {content:counter(steps) ". ";white-space:pre;color:var(--accent)}
+.day .prose h2 {margin:28px 0 12px;font-weight:700;scroll-margin-top:98px}
+.day .toc+h2 {margin-top:4px}
+.day .hero {margin-bottom:8px}
+@media(max-width:370px){.pick{font-size:0}.pick:after{font-size:1.2rem}}
+
+/* 탭이 화면보다 길 때만 오른쪽 끝을 흐리게 해 "더 있다"를 알린다. */
+.tabs-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34px;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background: transparent;
+}
+.tabs-wrap.is-scrollable::after { opacity: 1; }
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  padding: 6px 16px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.pill {
+  position: relative;
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding: 9px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.pill:hover { border-color: var(--ink-faint); }
+.pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pill.is-active {
+  background: var(--card);
+  border-color: var(--card);
+  color: var(--card-ink);
+}
+
+/* 다 읽은 Day 표시 */
+.pill.is-read::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.pill.is-read.is-active::after { background: var(--accent); }
+
+/* ── 레이아웃 ───────────────────────────────────────────── */
+
+main { padding: 0 0 40px; }
+
+.day {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.day[hidden] { display: none; }
+
+/* ── 검은 히어로 카드 ───────────────────────────────────── */
+
+.hero {
+  background: var(--card);
+  color: var(--card-soft);
+  border-radius: 28px;
+  padding: 30px 26px 34px;
+  margin: 4px 0 34px;
+}
+
+.hero .eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.hero .readtime {
+  color: var(--card-soft);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
+.hero .readtime::before { content: "· "; }
+
+.hero .hero-title {
+  margin: 0 0 24px;
+  color: var(--card-ink);
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+}
+
+.hero p { margin: 0 0 18px; }
+.hero p:last-child { margin-bottom: 0; }
+.hero strong { color: var(--card-ink); font-weight: 700; }
+.hero a { color: var(--accent); }
+.hero h2, .hero h3 {
+  color: var(--card-ink);
+  margin: 28px 0 12px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.hero ol, .hero ul { margin: 20px 0; padding-left: 1.4em; }
+.hero li { margin: 0 0 12px; color: var(--card-soft); }
+.hero li::marker { color: var(--card-soft); }
+.hero li strong { color: var(--card-ink); }
+.hero hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); margin: 26px 0; }
+.hero code {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--card-ink);
+}
+
+/* ── 본문 타이포그래피 ──────────────────────────────────── */
+
+.prose h2 {
+  margin: 44px 0 16px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  scroll-margin-top: 84px;
+}
+
+.prose h3 {
+  margin: 32px 0 12px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+  scroll-margin-top: 84px;
+}
+
+.prose p { margin: 0 0 18px; color: var(--ink-soft); }
+.prose strong { color: var(--ink); font-weight: 700; }
+
+.prose ol, .prose ul {
+  margin: 0 0 20px;
+  padding-left: 1.4em;
+  color: var(--ink-soft);
+}
+.prose li { margin: 0 0 10px; }
+.prose li > ul, .prose li > ol { margin-top: 10px; }
+
+.prose a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 40px 0;
+}
+
+.prose blockquote {
+  margin: 0 0 20px;
+  padding: 2px 0 2px 18px;
+  border-left: 1px solid var(--line);
+  color: var(--ink-faint);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  display: block;
+  margin: 24px 0;
+}
+
+mark {
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* 검색 결과로 이동했을 때 잠깐 반짝이게 */
+.is-flash {
+  animation: flash 1.4s ease-out;
+  border-radius: 8px;
+}
+@keyframes flash {
+  0%, 55% { background: color-mix(in srgb, var(--accent) 34%, transparent); }
+  100% { background: transparent; }
+}
+
+/* 검색어 표시는 배경으로 눈에 띄게 */
+mark.hit {
+  background: var(--accent);
+  color: var(--card);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+               "D2Coding", monospace;
+  font-size: 0.88em;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+}
+
+/* ── 체크리스트 ─────────────────────────────────────────── */
+
+.contains-task-list { list-style: none; padding-left: 0; }
+.task-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 9px 14px;
+  margin: 0 0 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: opacity 0.15s ease;
+}
+.task-list-item-checkbox {
+  flex: 0 0 auto;
+  width: 19px;
+  height: 19px;
+  margin: 5px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+/* 체크한 항목은 li 자체에 취소선을 걸어야 감싸는 태그 없는 글자에도 적용된다. */
+.task-list-item.is-done { opacity: 0.55; text-decoration: line-through; }
+.task-list-item.is-done .task-list-item-checkbox { text-decoration: none; }
+
+/* ── 목차 ───────────────────────────────────────────────── */
+
+.toc {
+  margin: 0 0 36px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.toc-label {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+.toc ol {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 0.95rem;
+}
+.toc li { margin: 0 0 7px; }
+.toc li:last-child { margin-bottom: 0; }
+.toc li.toc-l3 { margin-left: 0.9em; font-size: 0.9rem; }
+.toc a { color: var(--ink-soft); text-decoration: none; }
+.toc a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ── 강조 박스 ──────────────────────────────────────────── */
+
+.callout {
+  margin: 0 0 24px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--accent);
+  border-radius: 14px;
+  color: var(--ink-soft);
+}
+.callout-title {
+  margin: 0 0 8px !important;
+  font-weight: 700;
+  color: var(--ink);
+}
+.callout > p:last-child { margin-bottom: 0; }
+.callout ul, .callout ol { margin-bottom: 0; }
+
+/* ── 프롬프트 박스 · 코드 블록 ──────────────────────────── */
+
+.prompt {
+  margin: 0 0 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 18px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+.prompt-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+.prompt-body {
+  margin: 0;
+  padding: 18px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.code {
+  position: relative;
+  margin: 0 0 26px;
+  background: var(--card);
+  border-radius: 16px;
+}
+.code pre { margin: 0; padding: 20px 18px; overflow-x: auto; }
+.code code {
+  background: none;
+  padding: 0;
+  color: var(--card-ink);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+.code .copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: transparent;
+  color: var(--card-ink);
+}
+.code .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+.copy-btn {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.copy-btn:hover { background: var(--bg); color: var(--ink); }
+.copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.copy-btn.is-done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--card);
+}
+
+/* ── 표 ─────────────────────────────────────────────────── */
+
+.table-wrap {
+  margin: 0 0 26px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
+.table-wrap th, .table-wrap td {
+  padding: 11px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  white-space: normal;
+}
+.table-wrap th { color: var(--ink); font-weight: 700; }
+.table-wrap tr:last-child td { border-bottom: 0; }
+
+/* ── 이전 / 다음 ────────────────────────────────────────── */
+
+.pager {
+  max-width: 720px;
+  margin: 44px auto 0;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pager-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  max-width: 46%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pager-btn:hover { border-color: var(--ink-faint); }
+.pager-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pager-btn[disabled] { opacity: 0.32; cursor: default; }
+.pager-btn[disabled]:hover { border-color: var(--line); }
+
+/* ── 푸터 ───────────────────────────────────────────────── */
+
+.footer {
+  max-width: 720px;
+  margin: 56px auto 0;
+  padding: 26px 16px calc(90px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 0.86rem;
+}
+.footer p { margin: 0 0 4px; }
+.footer-sub { font-size: 0.8rem; }
+.footer-actions { margin: 0 0 20px; }
+.footer-print-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.footer-print-btn:hover { border-color: var(--accent); color: var(--accent); }
+.footer-print-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── 오른쪽 아래 도구 모음 ──────────────────────────────── */
+
+.tools {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.tool {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool:active { transform: scale(0.95); }
+/* 아래 display 규칙들이 브라우저 기본 [hidden] 처리를 이기므로 명시적으로 덮는다. */
+.tool[hidden] { display: none; }
+
+.tool-main, .tool-top {
+  width: 46px;
+  height: 46px;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 열린 상태는 밝은 화면·어두운 화면 양쪽에서 확실히 구분되도록 강조색을 쓴다. */
+.tool-main.is-open { background: var(--accent); color: var(--card); border-color: var(--accent); }
+
+/* 메뉴가 열리면 뒤 본문을 살짝 가려 버튼 글자가 또렷하게 읽히도록 한다. */
+.tools.is-open::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.tool-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+.tool-menu[hidden] { display: none; }
+
+.tool-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+.tool-item span { font-weight: 700; }
+.tool-item i {
+  font-style: normal;
+  width: 1.2em;
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+/* ── 전체 검색 ──────────────────────────────────────────── */
+
+.search {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--card) 55%, transparent);
+  padding: max(16px, env(safe-area-inset-top)) 16px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.search[hidden] { display: none; }
+
+.search-box {
+  width: 100%;
+  max-width: 640px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+.search-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  padding: 8px 0;
+}
+.search-input:focus { outline: none; }
+.hero .readtime { display:none }
+@media screen {
+  .tools { position:relative; inset:auto; width:fit-content; margin:0 auto 24px; align-items:center }
+  .tools .tool-main { width:88px; font-size:1rem; border-radius:16px }
+  .tools .tool-menu { position:absolute; bottom:100%; margin-bottom:8px }
+  .tools .tool-top { display:none }
+  .hero { padding:20px; margin-bottom:20px; border-radius:16px }
+  .hero .hero-title { margin-bottom:0; font-size:1.5rem; font-weight:700 }
+  .copy-btn { min-height:44px; min-width:68px; font-size:1rem }
+  summary { cursor:pointer; padding:8px 0 }
+}
+/* Hide the duplicate browser search control. */
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.search-close {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--ink-faint);
+  font: inherit;
+  font-size: 1.1rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.search-close:hover { background: var(--surface); color: var(--ink); }
+
+.search-results {
+  overflow-y: auto;
+  padding: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.search-hint, .search-empty {
+  margin: 0;
+  padding: 22px 12px;
+  color: var(--ink-faint);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.search-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink-soft);
+  padding: 11px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.search-item:hover, .search-item:focus-visible {
+  background: var(--surface);
+  outline: none;
+}
+.search-where {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  margin-bottom: 3px;
+}
+.search-snippet {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ── 복사 완료 토스트 ───────────────────────────────────── */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 20px);
+  max-width: calc(100vw - 120px);
+  background: var(--card);
+  color: var(--card-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 45;
+  text-align: center;
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── 넓은 화면 ──────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+  body { font-size: calc(18px * var(--fs)); }
+  .site-title { text-align: center; }
+  .tabs { justify-content: center; padding: 10px 24px 12px; }
+  .tabs-wrap::after { display: none; }
+  .day { padding: 0 24px; }
+  .hero { padding: 44px 44px 48px; border-radius: 32px; }
+  .hero .hero-title { font-size: 2.35rem; }
+  .prose h2 { font-size: 1.6rem; margin-top: 56px; }
+  .pager, .footer { padding-left: 24px; padding-right: 24px; }
+  .tools { right: 24px; bottom: 24px; }
+}
+
+/* ── 인쇄 · PDF 저장 ────────────────────────────────────── */
+
+.print-cover { display: none; }
+@page {
+  size: A4 portrait;
+  margin: 14mm 17mm 16mm;
+  @bottom-center { content: counter(page); font: 8pt "Malgun Gothic", sans-serif; color: #666; }
+}
+@page:first { @bottom-center { content: none; } }
+
+@media print {
+  :root { --fs: 1 !important; --ink: #111 !important; --ink-soft: #333 !important; --ink-faint: #555 !important; --surface: #fff !important; --line: #aaa !important; }
+  .progress, .topbar, .tools, .search, .toast, .pager, .footer, .toc { display: none !important; }
+
+  .print-cover {
+    display: flex; flex-direction: column; position: relative;
+    height: 264mm; padding: 12mm 5mm 6mm;
+    color: #222; background: #fff;
+    break-after: page; break-inside: avoid;
+  }
+  .print-cover p { margin: 0; white-space: pre-line; }
+  .cover-logo { align-self: flex-end; max-width: 48mm; max-height: 20mm; object-fit: contain; margin-bottom: 10mm; }
+  .cover-brand { font-size: 12pt; padding-bottom: 5mm; border-bottom: 1pt solid #72533f; }
+  .cover-heading { margin-top: 25mm; }
+  .cover-label { font-size: 11pt; margin-bottom: 5mm !important; }
+  .cover-title { margin: 0 0 8mm; font-size: 32pt; line-height: 1.3; white-space: pre-line; letter-spacing: -0.03em; }
+  .cover-audience { font-size: 19pt; font-weight: 700; margin-bottom: 7mm !important; }
+  .cover-subtitle { font-size: 12pt; line-height: 1.65; margin-bottom: 10mm !important; }
+  .cover-topics { font-size: 12pt; line-height: 1.8; border-left: 3pt solid #72533f; padding-left: 5mm; }
+  .cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; margin-top: auto; padding-top: 12mm; }
+  .cover-access { flex: 1; min-width: 0; font-size: 9pt; line-height: 1.6; }
+  .cover-qr { display: block; width: 24mm; height: 24mm; object-fit: contain; margin-bottom: 3mm; }
+  .cover-instructor { flex: 0 1 70mm; text-align: right; font-size: 11pt; line-height: 1.6; }
+  .cover-corporate .cover-brand { border: 0; font-size: 22pt; line-height: 1.3; }
+  .cover-corporate .cover-heading { margin-top: 22mm; }
+  .cover-corporate .cover-topics { border: 0; padding-left: 0; }
+  .cover-image { padding: 0; }
+  .cover-artwork { width: 100%; height: 100%; object-fit: contain; }
+
+  /* 인쇄할 때는 모든 Day를 순서대로 펼친다. */
+  .day[hidden] { display: block !important; }
+  .day {
+    max-width: none;
+    padding: 0;
+    margin: 0; break-after: auto;
+  }
+  .day + .day { padding-top: 7mm; }
+  .day.print-break { break-before: page; padding-top: 0; }
+  .day:last-of-type { page-break-after: auto; break-after: auto; }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+    line-height: 1.6;
+    orphans: 3; widows: 3;
+  }
+  #main { max-width: none; margin: 0; padding: 0; }
+  .prose { max-width: none; margin: 0; }
+  .prose h2 { font-size: 16pt; margin: 20pt 0 9pt; }
+  .prose h3 { font-size: 12.5pt; margin: 14pt 0 6pt; }
+  .prose p, .prose ul, .prose ol { margin-top: 6pt; margin-bottom: 8pt; }
+
+  /* 검은 카드를 그대로 찍으면 잉크를 다 씁니다. */
+  .hero {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1.5pt solid #000;
+    border-radius: 10pt;
+    padding: 16pt;
+    margin: 0 0 12pt;
+  }
+  .hero .hero-title { font-size: 21pt; }
+  .hero .hero-title, .hero strong, .hero li, .hero h2, .hero h3 { color: #000 !important; }
+  .hero .eyebrow { color: #666 !important; }
+  .hero .readtime { color: #666 !important; }
+  .hero code { background: #eee !important; color: #000 !important; }
+
+  .code { background: #f4f4f4 !important; border: 1pt solid #ccc; }
+  .code code { color: #000 !important; }
+  .copy-btn { display: none !important; }
+
+  .prose p, .prose li, .prompt-body, .table-wrap td { color: #222 !important; }
+  .callout, .prompt, .toc, .table-wrap, .task-list-item {
+    background: #fff !important;
+    border-color: #999 !important;
+  }
+  mark { color: #000 !important; background: #f0e6c8 !important; }
+
+  .hero, .prose img, .task-list-item, tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .callout, .prompt, .table-wrap, .code { break-inside: auto; overflow: visible; }
+  .prompt, .callout { padding: 10pt 12pt; margin: 10pt 0; }
+  .prompt-body { padding: 0; font-size: 10.5pt; line-height: 1.55; }
+  .prompt-title { break-after: avoid; }
+  .table-wrap { overflow: visible; }
+  .table-wrap table { width: 100%; font-size: 9.5pt; }
+  thead { display: table-header-group; }
+  .code pre, .code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .prose img { display: block; max-width: 100%; max-height: 110mm; width: auto; height: auto; object-fit: contain; margin: 8pt auto; }
+  .print-compact .prose p, .print-compact .prose ul, .print-compact .prose ol { margin-top: 4pt; margin-bottom: 5pt; }
+  .print-compact .prompt, .print-compact .callout { padding: 8pt 10pt; margin: 7pt 0; }
+  .print-compact .prose h2 { margin-top: 14pt; }
+  .print-compact .prose img { max-height: 70mm; }
+  .prose h2, .prose h3 { page-break-after: avoid; break-after: avoid; }
+  a { text-decoration: none; color: #000 !important; }
+}
+/* Keep the workbook controls reachable at browser and learner font sizes. */
+@media screen {
+  html {font-size:calc(16px * var(--fs));scroll-behavior:auto}
+  .topbar {display:flex;align-items:center;gap:6px;max-width:720px;margin:auto;padding:8px 16px}
+  .topbar::after,.tabs-wrap::after {display:none}
+  .topbar .tabs-wrap {min-width:0;flex:1;padding:0;position:static}
+  .topbar .tabs-wrap summary {padding:6px 10px;min-height:48px;line-height:1.35}
+  .topbar .tabs-wrap .pick {font-size:.82rem}
+  .topbar .tabs-wrap .tabs {top:calc(100% - 4px);max-height:calc(100dvh - 120px);scrollbar-width:thin;justify-content:stretch;grid-template-columns:minmax(0,1fr)}
+  .tabs .pill {display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:4px;line-height:1.35}
+  .pill-text {white-space:normal;overflow-wrap:anywhere}
+  .pill.finished::after {content:'완료';font-size:.8rem;font-weight:700;flex:none}
+  .quick {font:inherit;font-size:.9rem;font-weight:700;line-height:1.2;min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;padding:4px 8px}
+  .quick span {display:block;font-size:.75rem;color:var(--ink-soft)}
+  .day .hero {margin-top:4px;padding:16px 20px}
+  .day .prose h2 {margin-top:24px}
+  .day .toc {margin-bottom:8px}
+  .day .task-list-item {padding:0;opacity:1;text-decoration:none}
+  .task-list-item label {display:flex;align-items:flex-start;gap:10px;padding:12px;width:100%;min-height:48px;cursor:pointer}
+  .day .task-list-item.is-done {border-color:var(--accent)}
+  .task-list-item input {width:23px;height:23px}
+  .pager {align-items:stretch;gap:8px;margin-top:24px}
+  .pager .pager-btn {white-space:normal;text-overflow:clip;overflow:visible;max-width:none;min-height:48px;line-height:1.4;padding:10px 12px;border-radius:14px}
+  .pager [data-act=top] {flex:none}
+  .prompt-head {gap:6px;padding:8px 12px}
+  .prompt .copy-btn {flex:none}
+  .prompt .prompt-label {font-size:.91rem;letter-spacing:0}
+  .day .prose details {margin:12px 0}
+  .day .prose summary {min-height:44px;font-weight:600;line-height:1.55}
+  .search-item,.search-snippet,.search-where {overflow-wrap:anywhere;white-space:normal}
+  .topbar .tabs::-webkit-scrollbar {display:block;width:5px}
+  .tabs::-webkit-scrollbar-thumb {background:var(--ink-faint)}
+  .day .prose .launch {display:inline-block;padding:6px 0;color:var(--ink);font-weight:700;text-decoration:underline}
+  @media(max-width:500px){
+    .topbar {padding:6px 10px;gap:4px}
+    .topbar .tabs-wrap summary{display:block;padding:5px 10px}
+    #week-label {display:block;font-size:.93rem}
+    .topbar .tabs-wrap .pick {display:block;font-size:.78rem}
+    .pick:after {font-size:inherit}
+    .quick {padding:4px 6px}
+    .day .hero {padding:14px 16px}
+    .day .hero .eyebrow{margin-bottom:6px}
+    .day .hero .hero-title {font-size:1.36rem}
+    .day .toc ol {gap:0 12px}
+    .day .toc a {font-size:.86rem}
+    .day .toc+h2 {margin:0 0 8px}
+    .day .prose p {margin-bottom:14px}
+    .day .prose .launch {display:none}
+    .day .prose .prompt-body {padding:14px}
+    .pager .pager-btn {font-size:.9rem;padding:8px}
+    .topbar .tabs-wrap .tabs{left:10px;right:10px;max-height:calc(100dvh - 124px)}
+  }
+}
+@media print {.launch {display:none}}
+
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="topbar">
+  <details class="tabs-wrap"><summary aria-label="주차 선택"><span id="week-label">1주차 · 30초 자기소개</span><span class="pick">주차 선택</span></summary>
+    <nav class="tabs" role="tablist" aria-label="목차">
+      <button class="pill is-active" type="button" role="tab"
+              id="tab-week01" data-target="week01"
+              aria-controls="week01" aria-selected="true">
+        <span class="pill-text">1주차 · 30초 자기소개</span>
+      </button>
+      <button class="pill" type="button" role="tab"
+              id="tab-week02" data-target="week02"
+              aria-controls="week02" aria-selected="false">
+        <span class="pill-text">2주차 · 거래처 미팅 메모</span>
+      </button>
+      <button class="pill" type="button" role="tab"
+              id="tab-week03" data-target="week03"
+              aria-controls="week03" aria-selected="false">
+        <span class="pill-text">3주차 · 프로필 사진</span>
+      </button>
+      <button class="pill" type="button" role="tab"
+              id="tab-week04" data-target="week04"
+              aria-controls="week04" aria-selected="false">
+        <span class="pill-text">4주차 · 감사의 가사</span>
+      </button>
+      <button class="pill" type="button" role="tab"
+              id="tab-week05" data-target="week05"
+              aria-controls="week05" aria-selected="false">
+        <span class="pill-text">5주차 · 자서전 첫 문단</span>
+      </button>
+      <button class="pill" type="button" role="tab"
+              id="tab-week06" data-target="week06"
+              aria-controls="week06" aria-selected="false">
+        <span class="pill-text">6주차 · 나만의 경영 멘토</span>
+      </button>
+      <button class="pill" type="button" role="tab"
+              id="tab-week07" data-target="week07"
+              aria-controls="week07" aria-selected="false">
+        <span class="pill-text">7주차 · 투자 판단표</span>
+      </button>
+      <button class="pill" type="button" role="tab"
+              id="tab-week08" data-target="week08"
+              aria-controls="week08" aria-selected="false">
+        <span class="pill-text">8주차 · 5년과 10년 계획</span>
+      </button>
+      <button class="pill" type="button" role="tab"
+              id="tab-week09" data-target="week09"
+              aria-controls="week09" aria-selected="false">
+        <span class="pill-text">9주차 · 모교 특강 발표</span>
+      </button>
+    </nav>
+  </details>
+  <button type="button" class="quick" data-act="font" aria-label="글자 크기 변경">글자<span data-label="font">보통</span></button>
+  <button type="button" class="quick" data-act="search">검색</button>
+</header>
+
+<main id="main">
+  
+  <section class="day" id="week01" role="tabpanel" aria-labelledby="tab-week01"
+           data-tab="1주차 · 30초 자기소개" data-minutes="1">
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 1주차<span class="readtime">약 1분</span></p><h1 class="hero-title">모임에서 쓸 30초 자기소개</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week01-s1">내 이야기 모으기</a></li><li class="toc-l2"><a href="#week01-s2">내 말투로 다듬기</a></li></ol></nav>
+
+<h2 id="week01-s1">내 이야기 모으기</h2>
+<p>아래 문장을 복사해 <strong>ChatGPT 새 채팅</strong>에 보내세요.</p>
+<p><a class="launch" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">자기소개 인터뷰</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">처음 만난 경영자에게 저를 소개하려 합니다. 제가 하는 일, 최근 해결한 문제, 오늘 나누고 싶은 이야기를 하나씩 물어보세요. 제 답을 듣고 다음 질문을 해 주세요. 세 답으로 30초 자기소개를 써 주세요. 제가 말하지 않은 경험은 만들지 마세요.</pre></div>
+<p>한 질문에 한두 문장씩 답하세요. 고객 이름은 빼고 경험을 말해 주세요.</p>
+<p><strong>예를 들어</strong> “가구를 만듭니다. 납기를 자주 놓쳐서 주문받는 방식을 바꿨습니다.”</p>
+<h2 id="week01-s2">내 말투로 다듬기</h2>
+<p>소리 내어 읽어 보세요. 내 말처럼 자연스럽다면 그대로 쓰세요.</p>
+<details><summary>어색하거나 30초를 넘기나요?</summary>
+<p>자기소개가 나온 <strong>같은 채팅</strong>에 보내세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">짧게 다듬기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">제 경험 한 가지를 살려 세 문장으로 줄여 주세요. 실제로 말하듯 쓰고, 제가 하지 않은 말은 빼 주세요.</pre></div>
+</details>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 30초 안에 하는 일과 경험 한 가지를 말할 수 있습니다.</li>
+</ul>
+
+    </article>
+  </section>
+  <section class="day" id="week02" role="tabpanel" aria-labelledby="tab-week02"
+           data-tab="2주차 · 거래처 미팅 메모" data-minutes="1" hidden>
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 2주차<span class="readtime">약 1분</span></p><h1 class="hero-title">거래처를 만나기 전, 한 장 메모</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week02-s1">미팅 준비하기</a></li><li class="toc-l2"><a href="#week02-s2">원문과 대조하기</a></li></ol></nav>
+
+<h2 id="week02-s1">미팅 준비하기</h2>
+<p>먼저 아래 문장을 복사하세요. ChatGPT 새 채팅에서 <strong>@Exa</strong>를 입력하고 <strong>Exa</strong>를 선택한 뒤 붙여넣어 보내세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">미팅 전 기업 조사</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">먼저 “어느 회사를 만나시나요?”라고 묻고 제 답을 기다려 주세요. 회사명을 받으면 공식 홈페이지와 보도자료를 검색해 주요 사업, 최근 소식 한 가지, 미팅 질문 한 가지를 정리해 주세요. 발표 날짜와 원문 링크를 붙이고 확인하지 못한 사실은 빼 주세요.</pre></div>
+<p>회사명을 물으면 <strong>삼성SDS</strong>처럼 이름만 답하세요.</p>
+<details><summary>Exa가 안 보이나요?</summary>
+<p>입력한 @Exa를 지우세요. <strong>웹 검색</strong>이 ＋ 메뉴에 보이면 선택하세요. 없으면 복사한 문장을 그대로 보내세요. 검색이 되지 않으면 확인되지 않은 정보는 메모에서 빼세요.</p>
+</details>
+<h2 id="week02-s2">원문과 대조하기</h2>
+<p><strong>원문 링크</strong>를 열어 날짜와 사업명을 확인하세요.</p>
+<details><summary>원문이 없거나 내용이 다른가요?</summary>
+<p>같은 채팅에서 <strong>처음 쓴 검색 방법</strong>으로 아래 문장을 보내세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">근거 다시 확인하기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">회사 공식 자료를 다시 검색해 발표 날짜와 원문 주소를 알려 주세요. 확인할 수 없는 소식은 빼고 미팅에서 물어볼 질문으로 바꿔 주세요.</pre></div>
+</details>
+<details><summary>유튜브 영상도 확인하려면? · vidIQ</summary>
+<p>이미 영상 주소를 복사했다면 <strong>먼저 같은 채팅에 주소를 보내세요.</strong></p>
+<p>아래 문장을 복사하세요. 같은 채팅에서 <strong>@vidIQ</strong>를 입력하고 <strong>vidIQ</strong>를 선택한 뒤 붙여넣어 보내세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">영상에서 미팅 질문 찾기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">앞서 보낸 영상 주소가 있다면 사용하세요. 없으면 먼저 주소를 물어보고 기다려 주세요. 주소를 받으면 자막을 읽고 회사가 강조한 내용 한 가지와 그 시간을 알려 주세요. 미팅에서 물어볼 질문도 하나 제안해 주세요. 자막을 읽지 못했다면 추측하지 마세요.</pre></div>
+<p>주소를 물으면 유튜브에서 <strong>공유 → 링크 복사</strong>를 누르세요. 바로 그 채팅에 붙여넣고 보내세요. 해당 시간의 영상을 직접 확인하세요.</p>
+<p>자막을 읽지 못하면 공식 자료만으로 마치세요.</p>
+</details>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 원문으로 확인한 사실과 미팅에서 물어볼 질문을 구분했습니다.</li>
+</ul>
+
+    </article>
+  </section>
+  <section class="day" id="week03" role="tabpanel" aria-labelledby="tab-week03"
+           data-tab="3주차 · 프로필 사진" data-minutes="1" hidden>
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 3주차<span class="readtime">약 1분</span></p><h1 class="hero-title">카카오톡에 쓸 프로필 사진</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week03-s1">내 사진으로 만들기</a></li><li class="toc-l2"><a href="#week03-s2">한 가지만 고치기</a></li></ol></nav>
+
+<h2 id="week03-s1">내 사진으로 만들기</h2>
+<ol>
+<li>아래 문장을 복사하세요. ChatGPT <strong>개인 채팅</strong>에서 <strong>＋ → 플러그인 → 이미지 생성</strong>을 선택하세요.</li>
+<li><strong>＋ → 사진 및 파일 추가</strong>를 눌러 본인 사진 한 장을 고르세요.</li>
+<li>입력창에 <strong>사진이 작게 보이면</strong> 복사한 문장을 붙여넣고 보내세요.</li>
+</ol>
+<div><details><summary>이미지 생성이 안 보이나요?</summary>＋ 메뉴에 <b>이미지 만들기</b>가 보이면 누르세요. 두 메뉴 모두 없으면 사진만 첨부해 아래 문장을 보내셔도 됩니다.</details></div>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">프로필 사진 만들기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">이 사진으로 카카오톡 프로필 사진을 만들어 주세요. 얼굴과 나이, 표정은 그대로 두세요. 배경은 단정한 회색으로 정리하고, 원형으로 잘라도 머리와 어깨가 남도록 여백을 둔 정사각형 사진으로 만들어 주세요.</pre></div>
+<h2 id="week03-s2">한 가지만 고치기</h2>
+<p>원본과 눈매, 안경, 얼굴 윤곽을 비교하세요.</p>
+<details><summary>원본과 얼굴이 달라졌나요?</summary>
+<p>아래 문장을 복사하세요. <strong>같은 채팅</strong>에 원본 사진을 다시 첨부한 뒤 붙여넣어 보내세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">배경만 수정하기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">다시 첨부한 원본에서 인물은 그대로 두고 배경만 밝은 회색으로 바꿔 주세요. 얼굴과 피부는 보정하지 마세요.</pre></div>
+</details>
+<p>마음에 드는 사진을 열고 <strong>저장</strong> 또는 <strong>다운로드</strong>를 누르세요.</p>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 저장한 사진에서 내 얼굴이 자연스럽고 머리 위에 여백이 있습니다.</li>
+</ul>
+
+    </article>
+  </section>
+  <section class="day" id="week04" role="tabpanel" aria-labelledby="tab-week04"
+           data-tab="4주차 · 감사의 가사" data-minutes="1" hidden>
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 4주차<span class="readtime">약 1분</span></p><h1 class="hero-title">고마운 사람에게 전할 여덟 줄</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week04-s1">한 장면 떠올리기</a></li><li class="toc-l2"><a href="#week04-s2">내 말로 고치기</a></li></ol></nav>
+
+<h2 id="week04-s1">한 장면 떠올리기</h2>
+<p><strong>ChatGPT 새 채팅</strong>에 보내세요. 함께 일한 동료나 가족 한 사람을 떠올려 보세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">내 이야기로 가사 쓰기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">고마운 사람에게 전할 짧은 가사를 쓰고 싶습니다. 누구에게 전할지, 함께한 어떤 장면이 생각나는지, 꼭 하고 싶은 말이 무엇인지 하나씩 물어보세요. 제 답을 듣고 다음 질문을 해 주세요. 제 답만으로 1절 네 줄과 후렴 네 줄을 써 주세요. 평소 쓰는 말로 부탁합니다.</pre></div>
+<p>“늘 고마웠어요”보다 <strong>“첫 주문이 들어온 날, 둘이 밤새 상자를 접었어요”</strong>처럼 기억나는 행동을 말해 보세요.</p>
+<h2 id="week04-s2">내 말로 고치기</h2>
+<p>소리 내어 읽고 가장 마음에 드는 한 줄을 고르세요.</p>
+<details><summary>한 줄만 바꾸고 싶으세요?</summary>
+<p>아래 문장을 <strong>같은 채팅</strong>에 보내세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">한 줄만 고치기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">제가 남기고 싶은 줄과 바꾸고 싶은 줄을 차례로 물어보세요. 바꿀 줄에만 제가 말한 장면을 담아 두 가지 표현을 보여 주세요. 제가 고르면 여덟 줄을 다시 모아 주세요.</pre></div>
+</details>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 두 사람만 아는 장면과 내가 전하고 싶은 말이 가사에 담겼습니다.</li>
+</ul>
+
+    </article>
+  </section>
+  <section class="day" id="week05" role="tabpanel" aria-labelledby="tab-week05"
+           data-tab="5주차 · 자서전 첫 문단" data-minutes="1" hidden>
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 5주차<span class="readtime">약 1분</span></p><h1 class="hero-title">내 기억으로 쓰는 자서전 첫 문단</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week05-s1">인터뷰 준비하기</a></li><li class="toc-l2"><a href="#week05-s2">첫 문단 확인하기</a></li></ol></nav>
+
+<h2 id="week05-s1">인터뷰 준비하기</h2>
+<ol>
+<li>아래 지침을 복사하세요. ChatGPT에서 <strong>자서전 연습</strong>을 여세요. 처음이면 <strong>프로젝트 → ＋</strong>로 만드세요.</li>
+<li>프로젝트의 <strong>⋯ → 프로젝트 설정 → 지침</strong>을 여세요.</li>
+<li>빈 <strong>지침 칸</strong>에 붙여넣고 저장하세요. 다시 열어 내용이 남았는지 확인하세요.</li>
+</ol>
+<div><details><summary>이미 지침이 있나요?</summary>아래와 같으면 바로 첫 문단으로 넘어가세요. 다르면 기존 지침을 보존하고 새 연습용 프로젝트에 넣으세요.</details></div>
+<div><details><summary>메뉴 이름이 다른가요?</summary>휴대폰은 <b>탐색</b>이나 옆 메뉴에서 프로젝트를 찾으세요. 컴퓨터는 프로젝트에 마우스를 올리면 ＋가 보입니다. 프로젝트 안에 <b>지침 편집</b>이 보이면 바로 누르세요.</details></div>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">프로젝트 지침</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">제가 “시작”이라고 쓰면 오래 기억에 남는 장소를 물어보세요. 다음에는 그곳에서 있었던 일, 그때 제가 한 선택을 한 번에 하나씩 물어보세요. 답이 모이면 제가 직접 말하듯 1인칭으로 한 문단을 써 주세요. 제가 말하지 않은 대사나 감정은 넣지 마세요.</pre></div>
+<h2 id="week05-s2">첫 문단 확인하기</h2>
+<p><strong>자서전 연습 안의 새 채팅</strong>에 <strong>시작</strong>이라고 보내세요. 세 질문에 하나씩 답하세요. 실명과 상세 주소는 빼세요.</p>
+<p>사실과 다르면 같은 채팅에서 “그날은 첫 출근 날이 아니라 첫 월급을 받은 날이었어요”처럼 바로잡으세요.</p>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 내 기억과 맞는 첫 문단을 자서전 연습 프로젝트에 남겼습니다.</li>
+</ul>
+
+    </article>
+  </section>
+  <section class="day" id="week06" role="tabpanel" aria-labelledby="tab-week06"
+           data-tab="6주차 · 나만의 경영 멘토" data-minutes="1" hidden>
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 6주차<span class="readtime">약 1분</span></p><h1 class="hero-title">결정 전에 질문을 건네는 내 멘토</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week06-s1">멘토의 기준 찾기</a></li><li class="toc-l2"><a href="#week06-s2">지침 저장하기</a></li><li class="toc-l2"><a href="#week06-s3">첫 상담 시작하기</a></li></ol></nav>
+
+<h2 id="week06-s1">멘토의 기준 찾기</h2>
+<ol>
+<li>아래 문장을 복사하세요. ChatGPT 새 채팅에 <strong>@f</strong>를 입력하고 <strong>Firecrawl</strong>을 선택하세요.</li>
+<li>도구 이름이 보이면 붙여넣어 보내세요. 배우고 싶은 인물의 이름과 분야를 답하세요.</li>
+</ol>
+<div><details><summary>Firecrawl이 보이지 않나요?</summary>설정의 <b>플러그인</b>에서 Firecrawl의 설치·연결 상태를 확인하세요. 연결하기 어렵다면 <b>＋ → 웹 검색</b>을 선택해 같은 문장을 보내세요.</details></div>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">멘토가 던질 질문 만들기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">어떤 사람의 판단 방식에서 배우고 싶은지 먼저 물어보세요. 답을 들으면 그 사람의 글이나 인터뷰 원문 두 건을 찾아 읽어 주세요. 실제 사례와 출처 링크를 보여 주고, 거기서 추론한 판단 기준과 구분해 주세요. 제게 원문 확인 후 “지침만”이라고 답하라고 안내하고 기다려 주세요. 제가 “지침만”이라고 쓰면 그 기준으로 한 번에 질문 하나씩 하는 멘토의 프로젝트 지침만 답하세요. 그 답변에는 제목, 인사, 링크, 해설을 넣지 마세요.</pre></div>
+<p>원문에서 사례를 확인한 뒤 같은 채팅에 <strong>지침만</strong>이라고 보내세요. 다음 답변 아래의 <strong>복사</strong>를 누르세요.</p>
+<details><summary>설명까지 함께 나왔나요?</summary>“설명과 출처는 빼고 프로젝트 지침만 다시 써 주세요”라고 보내세요. 지침만 남은 답변을 통째로 복사하세요.</details>
+<h2 id="week06-s2">지침 저장하기</h2>
+<p><strong>프로젝트 → ＋</strong>로 <strong>나의 경영 멘토</strong>를 만드세요. <strong>⋯ → 프로젝트 설정 → 지침</strong>에 방금 복사한 AI 답변을 저장하세요. 지침이 보이는지 확인한 뒤 설정을 닫으세요.</p>
+<h2 id="week06-s3">첫 상담 시작하기</h2>
+<p>지침을 저장했다면 아래 문장을 복사해 <strong>그 프로젝트 안의 새 채팅</strong>에 보내세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">결정 전에 확인할 한 가지</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">제가 어떤 결정을 앞두고 있는지 먼저 물어보세요. 제 답을 듣고 멘토의 판단 기준을 적용해 제가 놓친 점 하나를 질문해 주세요. 제가 답하면 이번 주에 확인할 일 하나로 정리해 주세요.</pre></div>
+<p>예를 들어 “주문이 늘었는데 직원을 더 뽑을지 고민입니다”처럼 말하세요. 회사 기밀은 빼 주세요.</p>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 멘토와 대화한 뒤 결정 전에 확인할 일 한 가지를 정했습니다.</li>
+</ul>
+
+    </article>
+  </section>
+  <section class="day" id="week07" role="tabpanel" aria-labelledby="tab-week07"
+           data-tab="7주차 · 투자 판단표" data-minutes="1" hidden>
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 7주차<span class="readtime">약 1분</span></p><h1 class="hero-title">돈을 쓸 시점에 따라 달라지는 판단</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week07-s1">두 가지 안 비교하기</a></li><li class="toc-l2"><a href="#week07-s2">조건 하나 바꿔 보기</a></li></ol></nav>
+
+<h2 id="week07-s1">두 가지 안 비교하기</h2>
+<p><strong>ChatGPT 새 채팅</strong>에서 가상의 자금으로 연습하세요. 계좌 화면이나 실제 잔액은 필요 없습니다.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">5년 뒤에 쓸 돈</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">5년 뒤에 쓸 가상의 자금 100을 놓고 연습하겠습니다. 사용 목적과 중간에 꺼낼 가능성을 하나씩 물어보세요. 답을 들으면 현금성 자산, 채권, 주식으로 구성한 교육용 예시 두 개를 나란히 보여 주세요. 각 안의 합계는 100으로 맞추고 필요한 날 손실이 날 수 있는 이유를 알려 주세요. 상품 추천 없이 제 선택을 기다려 주세요.</pre></div>
+<p><strong>각 안의 합계가 100인지</strong> 확인하세요. 어느 쪽이 덜 부담스러운지 이유와 함께 답하세요. <strong>둘 다 부담스럽다</strong>고 답해도 됩니다.</p>
+<h2 id="week07-s2">조건 하나 바꿔 보기</h2>
+<p><strong>같은 채팅</strong>에서 돈을 쓸 시점만 바꿔 보세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">2년 뒤로 앞당긴다면</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">다른 조건은 그대로 두고 돈을 쓸 시점만 2년 뒤로 바꿔 주세요. 5년 뒤와 비교해 무엇이 달라지는지 설명하고 제 선택과 이유를 물어보세요. 답을 들으면 작성일, 목적, 두 시점의 차이, 제 판단, 다시 검토할 조건을 한 장짜리 표로 정리해 주세요.</pre></div>
+<p>표의 <strong>내 판단</strong>이 내가 말한 이유와 같은지 확인하세요. 결정이 어렵다면 “판단을 보류합니다”라고 쓰고 이유를 남기세요.</p>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 판단표에 선택하거나 보류한 이유와 다시 살펴볼 조건이 있습니다.</li>
+</ul>
+
+    </article>
+  </section>
+  <section class="day" id="week08" role="tabpanel" aria-labelledby="tab-week08"
+           data-tab="8주차 · 5년과 10년 계획" data-minutes="2" hidden>
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 8주차<span class="readtime">약 2분</span></p><h1 class="hero-title">나의 5년과 10년을 담은 PPT 5장</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week08-s1">조사 요청문 만들기</a></li><li class="toc-l2"><a href="#week08-s2">심층 리서치 하기</a></li><li class="toc-l2"><a href="#week08-s3">PPT로 정리하기</a></li></ol></nav>
+
+<h2 id="week08-s1">조사 요청문 만들기</h2>
+<p><strong>ChatGPT 새 Chat</strong>에 보내세요. 이름과 실제 자산 등 민감한 내용은 빼고 답하세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">내 계획을 위한 세 질문</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">앞으로 5년간 지키거나 바꿀 것, 요즘 일과 생활에서 느끼는 변화, 10년 뒤 원하는 삶을 하나씩 물어보세요. 세 답을 바탕으로 관련 변화와 근거를 조사할 심층 리서치 요청문을 써 주세요. 5년 우선순위, 10년의 가능성, 90일 행동을 포함하고 마지막 답변에는 설명 없이 복사할 요청문만 써 주세요.</pre></div>
+<p>세 번째 답을 보낸 뒤 <strong>AI가 쓴 조사 요청문</strong> 아래에서 <strong>복사</strong>를 누르세요.</p>
+<h2 id="week08-s2">심층 리서치 하기</h2>
+<ol>
+<li><strong>새 Chat</strong>을 열고 <strong>＋ → 심층 리서치</strong>를 선택하세요.</li>
+<li>복사한 요청문을 붙여넣으세요. 조사 계획을 확인하고 <strong>시작</strong>을 누르세요.</li>
+<li>조사가 끝나면 출처 하나를 열어 발표 날짜와 내용을 확인하세요.</li>
+</ol>
+<div><details><summary>심층 리서치가 안 보이나요?</summary>같은 계정으로 컴퓨터 웹에서 도구 메뉴를 확인하세요. 이용할 수 없다면 <b>웹 검색</b>으로 요청문을 보내고, 출처를 확인하세요. 답변 전체를 복사해 새 Work에 “이 자료로 발표를 준비합니다. 다음 요청을 기다려 주세요”와 함께 보내세요. 아래 1단계는 건너뛰고 자료가 보이면 제작 문장을 복사하세요.</details></div>
+<h2 id="week08-s3">PPT로 정리하기</h2>
+<ol>
+<li><strong>새 Work</strong>에서 <strong>＋ → 파일 → Space</strong>를 누르고 방금 끝난 조사 결과를 선택하세요.</li>
+<li><strong>입력창에 보고서 제목이 보이면</strong> 아래 문장을 복사하세요.</li>
+<li>같은 Work에서 <strong>@Presentations</strong>를 입력하고 목록에서 <strong>Presentations</strong>를 선택한 뒤 붙여넣어 보내세요.</li>
+</ol>
+<div><details><summary>결과나 도구가 안 보이나요?</summary>Space에 보고서가 없으면 조사 결과를 PDF로 내려받아 <b>＋ → 파일</b>로 첨부하세요. Presentations가 없으면 Work에 아래 요청을 직접 보내세요. Work도 보이지 않으면 같은 계정으로 컴퓨터 웹에서 확인하세요. Slides로 열리면 웹에서 <b>내보내기 → PowerPoint</b>를 선택하세요.</details></div>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">개인 계획 발표자료</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">조사 자료를 읽을 수 없으면 제작을 멈추고 자료를 요청하세요. 전달한 조사 결과로 편집할 수 있는 한국어 PowerPoint 파일을 만들어 주세요. ① 내게 중요한 변화 ② 5년 안에 지킬 것 ③ 10년 뒤 가능한 모습 두 가지 ④ 어느 쪽이든 필요한 준비 ⑤ 90일 행동 세 가지로 한 장씩 구성하세요. 근거가 있는 내용은 출처를 표시하고, 마지막에 이번 주 첫 행동을 넣어 주세요.</pre></div>
+<p>PPTX 파일을 내려받아 <strong>마지막 장의 첫 행동</strong>을 내 일정에 맞게 고치고 저장하세요.</p>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 다시 열어 5장과 수정한 일정, 출처 한 곳을 확인했습니다.</li>
+</ul>
+
+    </article>
+  </section>
+  <section class="day" id="week09" role="tabpanel" aria-labelledby="tab-week09"
+           data-tab="9주차 · 모교 특강 발표" data-minutes="2" hidden>
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 9주차<span class="readtime">약 2분</span></p><h1 class="hero-title">후배에게 들려줄 5분 특강</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week09-s1">내 경험을 원고로 쓰기</a></li><li class="toc-l2"><a href="#week09-s2">Canva 발표 만들기</a></li></ol></nav>
+
+<h2 id="week09-s1">내 경험을 원고로 쓰기</h2>
+<p><strong>ChatGPT 웹의 새 채팅</strong>에 보내세요. 공개할 수 있는 경험만 이야기하세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">모교 특강 인터뷰</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">저는 모교 후배들에게 5분 특강을 할 경영자입니다. “그 일을 오래 해보니 밖에서는 보이지 않던 무엇이 보이세요?”로 시작하세요. 제 답을 들으며 구체적인 순간, 그때의 판단, 지금의 생각, 후배에게 전할 말을 하나씩 물어보세요. 다섯 답으로 제목과 5분 발표 원고를 써 주세요. 제 표현은 살리고 없던 일화나 대사는 넣지 마세요.</pre></div>
+<p>소리 내어 읽고 틀린 대목을 고치세요. <strong>“이 원고로 확정합니다”</strong>라고 보내세요.</p>
+<h2 id="week09-s2">Canva 발표 만들기</h2>
+<details><summary>휴대폰 앱에서 원고를 쓰셨나요?</summary>
+<p>같은 계정으로 ChatGPT 웹을 여세요. 옆 메뉴의 <strong>채팅 검색</strong>에서 발표 제목을 찾아 대화를 여세요. 확정한 제목과 첫 문장이 맞는지 확인하세요. 없다면 앱의 원고 대화에서 “확정 원고만 다시 보여 주세요”라고 요청하고 답변 전체를 복사해 웹 채팅에 먼저 보내세요.</p>
+</details>
+<p>아래 제작 문장을 복사하세요. <strong>원고를 확정한 같은 채팅</strong>에 <strong>@Canva</strong>를 입력하세요. 목록에서 <strong>Canva</strong>를 누르고 입력창에 이름이 보이면 아래 문장을 붙여넣으세요.</p>
+<div><details><summary>Canva가 목록에 없나요?</summary>ChatGPT 웹의 <b>플러그인 → Canva</b>에서 설치 여부와 연결 계정을 확인하세요. 연결을 마치면 원고를 쓴 대화로 돌아와 <b>@Canva</b>를 다시 선택하세요.</details></div>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">편집 가능한 발표 만들기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">확정 원고가 보이지 않으면 작업을 멈추고 원고를 요청하세요. 첫 장 제목은 그대로 두세요. 확정 원고로 모교 후배에게 보여줄 16:9 Canva 발표를 만들어 주세요. 제목, 경험 한 장면, 그때의 선택, 뒤늦게 알게 된 점, 후배에게 남길 질문 순으로 구성하세요. 화면마다 큰 글씨로 한 문장만 두고 자세한 말은 발표자 노트에 넣어 주세요. 완성되면 제가 편집할 수 있는 링크를 주세요.</pre></div>
+<details><summary>디자인이 없거나 편집 링크를 요청받았나요?</summary>
+<p>Canva에서 <strong>디자인 만들기 → 프레젠테이션(16:9)</strong>을 열거나 본인 디자인의 사본을 만드세요. 공개 편집 권한을 열 필요는 없습니다.</p>
+<p>원고가 있는 채팅에 “각 장의 제목, 본문 한 문장, 발표자 노트를 순서대로 적어 주세요”라고 보내세요. 내 디자인에 장별로 옮기세요.</p>
+</details>
+<p>첫 장 제목을 원고와 대조하세요. 다른 장의 제목 한 곳을 바꾸세요. 다시 열어 수정한 제목과 발표자 노트를 확인하세요.</p>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 내 경험이 담긴 발표를 열어 직접 수정하고 5분 안팎으로 말해 봤습니다.</li>
+</ul>
+
+    </article>
+  </section>
+
+  <nav class="pager">
+    <button class="pager-btn" type="button" data-act="top">맨 위로 ↑</button>
+    <button class="pager-btn" type="button" data-dir="next">다음 →</button>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="footer-actions">
+    <button class="footer-print-btn" type="button" data-act="print">교재 인쇄 / PDF 저장</button>
+  </div>
+  <p>경영자를 위한 AI 마스터 4기</p>
+</footer>
+
+<!-- 오른쪽 아래 도구 모음 -->
+<div class="tools">
+  <button class="tool tool-top" type="button" data-act="top" aria-label="맨 위로" hidden>↑</button>
+  <div class="tool-menu" hidden>
+    <button class="tool tool-item" type="button" data-act="theme"><span data-label="theme">어둡게</span></button>
+    <button class="tool tool-item" type="button" data-act="reset"><span>진도 지우기</span></button>
+  </div>
+  <button class="tool tool-main" type="button" data-act="menu" aria-label="도구 열기" aria-expanded="false">도구</button>
+</div>
+
+<!-- 전체 검색 -->
+<div class="search" role="dialog" aria-label="교재 검색" aria-modal="true" hidden>
+  <div class="search-box">
+    <div class="search-head">
+      <input class="search-input" type="search" placeholder="교재 전체에서 찾기…"
+             autocomplete="off" aria-label="교재 전체 검색">
+      <button class="search-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="search-results"><p class="search-hint">찾을 낱말을 입력하세요.</p></div>
+  </div>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+window.__WB_KEY__ = "\uacbd\uc601\uc790\ub97c \uc704\ud55c AI \ub9c8\uc2a4\ud130 4\uae30|9";
+/* ============================================================
+   강의 웹교재 — 동작 스크립트
+   외부 라이브러리 없음. file:// 로 직접 열어도 동작합니다.
+   ============================================================ */
+(function () {
+  "use strict";
+
+  var pills = [].slice.call(document.querySelectorAll(".pill"));
+  var panels = [].slice.call(document.querySelectorAll(".day"));
+  var ids = panels.map(function (p) { return p.id; });
+  var progressBar = document.querySelector(".progress > i");
+  var toastEl = document.querySelector(".toast");
+  var tabsWrap = document.querySelector(".tabs-wrap");
+  var tabsEl = document.querySelector(".tabs");
+  var current = -1;
+
+  /* ── 저장소 (진도·체크·설정) ───────────────────────────── */
+
+  var KEY = "workbook:" + hash(String(window.__WB_KEY__ || document.title));
+  var state = read();
+
+  function hash(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+
+  function read() {
+    try {
+      return JSON.parse(localStorage.getItem(KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function write() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) {
+      if(!write.warned){write.warned=true;toast("이 창에서는 학습 위치가 저장되지 않습니다.")}
+    }
+  }
+
+  /* ── 토스트 ────────────────────────────────────────────── */
+
+  function toast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () {
+      toastEl.classList.remove("is-on");
+    }, 1800);
+  }
+
+  /* ── 탭 전환 ───────────────────────────────────────────── */
+
+  // Keep only reading state. Each history entry also carries its own return point.
+  var positions = state.positions || {};
+  var restoring = true, printing = false, saveTimer;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function headHeight(){return document.querySelector('.topbar').offsetHeight+6}
+  function snapshot(){
+    var panel=panels[current], nodes=panel.querySelectorAll('.prose > *');
+    var pin=Array.from(nodes).filter(el=>el.getBoundingClientRect().top<=headHeight()).pop();
+    return {week: panel.id, y: Math.round(scrollY), w:innerWidth, fs:state.fs,
+      pin: Array.from(nodes).indexOf(pin), offset: pin ? pin.getBoundingClientRect().top-headHeight():0,
+      opened:Array.from(panel.querySelectorAll('details[open]')).map(el=>el.id)};
+  }
+  var menuOrigin=null;
+  function remember(){
+    if(current<0||restoring||printing)return;
+    var pos=menuOrigin || snapshot();
+    state.last=pos.week;
+    positions[pos.week]=pos; state.positions=positions; write();
+    history.replaceState(pos,'');
+  }
+  function later(){
+    clearTimeout(saveTimer);
+    if(!restoring&&!printing)saveTimer=setTimeout(remember,140);
+  }
+  window.addEventListener('scroll',later,{passive:true});
+  window.addEventListener('pagehide',remember);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) remember()});
+  panels.forEach(panel=>{
+    panel.querySelectorAll('details').forEach((d,i)=>{
+      d.id=panel.id+'-help'+(i+1);
+      d.addEventListener('toggle',()=>{if(!panel.hidden)later()});
+    });
+    panel.querySelectorAll('.prompt').forEach(box=>{
+      box.querySelector('.copy-btn').setAttribute('aria-label',box.querySelector('.prompt-label').textContent+' 복사');
+    });
+  });
+  document.addEventListener('click',e=>{if(!tabsWrap.contains(e.target))tabsWrap.open=false});
+  tabsWrap.querySelector('summary').addEventListener('click',()=>{
+    menuOrigin=tabsWrap.open?null:snapshot();
+  });
+  tabsWrap.addEventListener('toggle',()=>{
+    if(!tabsWrap.open)menuOrigin=null;
+    if(tabsWrap.open && current>=0) {
+      var active=pills[current];
+      tabsEl.scrollTop=Math.max(0,active.offsetTop-(tabsEl.clientHeight-active.offsetHeight)/2);
+    }
+  });
+  function restore(pos){
+    if(typeof pos==='number')pos={y:pos};
+    pos=pos||{};
+    var panel=panels[current];
+    panel.querySelectorAll('details').forEach(el=>el.open=(pos.opened||[]).includes(el.id));
+    var pin=panel.querySelectorAll('.prose > *')[pos.pin], y=pos.y||0;
+    if(y>0 && pin && (pos.w!==innerWidth||pos.fs!==state.fs))y=scrollY+pin.getBoundingClientRect().top-headHeight()-pos.offset;
+    window.scrollTo({top:y,behavior:'instant'});
+  }
+  function visit(i,options){
+    if(i<0||i>=panels.length)return;
+    var o=options||{}, target=o.target;
+    clearTimeout(saveTimer);
+    if(!o.external && !o.reset)remember();
+    restoring=true;
+    menuOrigin=null;
+    tabsWrap.open=false;
+    current=i;
+    var panel=panels[i];
+    document.getElementById('week-label').textContent=panel.dataset.tab;
+    panels.forEach((el,j)=>{
+      el.hidden=j!==i;
+      pills[j].classList.toggle('is-active',i===j);
+      pills[j].setAttribute('aria-selected',String(i===j));
+    });
+    var next=document.querySelector('[data-dir=next]');
+    next.hidden=i===ids.length-1;
+    if(!next.hidden)next.textContent=panels[i+1].dataset.tab+' →';
+    var id=target ? target.id : panel.id;
+    if(!o.external){
+      var method=o.replace||location.hash==='#'+id ? 'replaceState':'pushState';
+      history[method](null,'','#'+id);
+    }
+    restore(o.pos === undefined ? positions[panel.id]:o.pos);
+    if(target && target!==panel){
+      for(var d=target.closest('details');d;d=d.parentElement.closest('details'))d.open=true;
+      window.scrollTo({top:Math.max(0,scrollY+target.getBoundingClientRect().top-headHeight()),behavior:'instant'});
+      target.classList.add('is-flash');
+      setTimeout(()=>target.classList.remove('is-flash'),1400);
+    }
+    restoring=false;
+    remember();updateProgress();
+  }
+  pills.forEach((pill,i)=>pill.addEventListener('click',()=>{
+    visit(i);tabsWrap.querySelector('summary').focus({preventScroll:true});
+  }));
+  document.querySelector('[data-dir=next]').addEventListener('click',()=>visit(current+1,{pos:0}));
+  function paintRead(){
+    pills.forEach((pill,i)=>{
+      var done=(state.tasks[ids[i]]||[]).includes(0);
+      pill.classList.toggle('finished',done);
+      pill.setAttribute('aria-label',panels[i].dataset.tab+(done?' 완료':''));
+    });
+  }
+  function updateProgress(){
+    var max=document.documentElement.scrollHeight-innerHeight;
+    progressBar.style.width=(max>0?Math.min(100,Math.max(0,100*scrollY/max)):0)+'%';
+  }
+  window.addEventListener('scroll',updateProgress,{passive:true});
+  var lastWidth=innerWidth;
+  window.addEventListener('resize',()=>{
+    if(lastWidth!==innerWidth && current>=0 && !printing){
+      lastWidth=innerWidth;restore(positions[ids[current]]);later();
+    }
+    updateProgress();
+  });
+
+    /* ── 체크리스트 저장 ───────────────────────────────────── */
+
+  state.tasks = state.tasks || {};
+
+  panels.forEach(function (panel) {
+    var boxes = [].slice.call(panel.querySelectorAll(".task-list-item-checkbox"));
+    var saved = state.tasks[panel.id] || [];
+
+    boxes.forEach(function (box, i) {
+      var row=box.closest('.task-list-item'),label=document.createElement('label');
+      label.append(...Array.from(row.childNodes));row.append(label);
+      box.disabled = false;
+      box.checked = saved.indexOf(i) !== -1;
+      box.closest(".task-list-item").classList.toggle("is-done", box.checked);
+
+      box.addEventListener("change", function () {
+        var list = state.tasks[panel.id] || [];
+        var at = list.indexOf(i);
+        if (box.checked && at === -1) list.push(i);
+        else if (!box.checked && at !== -1) list.splice(at, 1);
+        state.tasks[panel.id] = list;paintRead();
+        write();
+        box.closest(".task-list-item").classList.toggle("is-done", box.checked);
+      });
+    });
+  });
+
+  function loadLocation(reuse){
+    var id;
+    try {id=decodeURIComponent(location.hash.slice(1))} catch(e){id=''}
+    var el=id?document.getElementById(id):null;
+    var i=el?panels.indexOf(el.closest('.day')):-1;
+    if(i<0){i=Math.max(0,ids.indexOf(state.last));el=null}
+    var saved=reuse && history.state && history.state.week===ids[i] ? history.state:null;
+    visit(i,{external:true,target:saved?null:el,pos:saved||(el?0:positions[ids[i]])});
+  }
+  window.addEventListener('popstate',()=>loadLocation(true));
+
+  /* ── 복사 버튼 ─────────────────────────────────────────── */
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function markCopied(btn, ok) {
+    if (!ok) {
+      toast("복사에 실패했어요. 직접 선택해 주세요.");
+      return;
+    }
+    var original = btn.dataset.label || btn.textContent;
+    btn.dataset.label = original;
+    btn.textContent = "복사됨";
+    btn.classList.add("is-done");
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {
+      btn.textContent = original;
+      btn.classList.remove("is-done");
+    }, 1800);
+  }
+
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest ? event.target.closest(".copy-btn") : null;
+    if (!btn) return;
+
+    var box = btn.closest(".prompt, .code");
+    var source = box && box.querySelector(".prompt-body, pre code, pre");
+    if (!source) return;
+
+    var text = source.textContent.replace(/\s+$/, "");
+
+    // file:// 이나 비보안 컨텍스트에서는 클립보드 API가 막히므로 폴백을 둔다.
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        function () { markCopied(btn, true); },
+        function () { markCopied(btn, legacyCopy(text)); }
+      );
+    } else {
+      markCopied(btn, legacyCopy(text));
+    }
+  });
+
+  /* ── 목차 링크: 탭 전환 후 해당 위치로 ─────────────────── */
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest('.toc a[href^="#"]') : null;
+    if (!link) return;
+    event.preventDefault();
+    var id = decodeURIComponent(link.getAttribute("href").slice(1));
+    var target = document.getElementById(id);
+    if (!target) return;
+    visit(current,{target:target});
+  });
+
+  /* ── 도구 모음 ─────────────────────────────────────────── */
+
+  var toolsEl = document.querySelector(".tools");
+  var menuEl = document.querySelector(".tool-menu");
+  var mainBtn = document.querySelector(".tool-main");
+
+  function setMenu(open) {
+    if (!menuEl || !mainBtn) return;
+    menuEl.hidden = !open;
+    if (toolsEl) toolsEl.classList.toggle("is-open", open);
+    mainBtn.classList.toggle("is-open", open);
+    mainBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    mainBtn.textContent = open ? "닫기" : "도구";
+  }
+
+  document.addEventListener("click", function (event) {
+    var tool = event.target.closest ? event.target.closest("[data-act]") : null;
+    if (!tool) {
+      if (menuEl && !menuEl.hidden && !event.target.closest(".tools")) setMenu(false);
+      return;
+    }
+    var act = tool.getAttribute("data-act");
+    if (act === "menu") { setMenu(menuEl.hidden); return; }
+    if (act === "top") { visit(current,{pos:0,replace:true});return; }
+
+    setMenu(false);
+    if (act === "search") openSearch();
+    else if (act === "font") cycleFont();
+    else if (act === "theme") toggleTheme();
+    else if (act === "print") window.print();
+    else if (act === "reset") resetProgress();
+  });
+
+  /* ── 글자 크기 ─────────────────────────────────────────── */
+
+  var FONT_STEPS = [
+    { v: 0.92, label: "작게" },
+    { v: 1, label: "보통" },
+    { v: 1.12, label: "크게" },
+    { v: 1.26, label: "아주 크게" }
+  ];
+  var fontLabel = document.querySelector('[data-label="font"]');
+
+  function applyFont() {
+    var step = FONT_STEPS[state.fs == null ? 1 : state.fs];
+    if (!step) step = FONT_STEPS[1];
+    document.documentElement.style.setProperty("--fs", step.v);
+    if (fontLabel) {
+      fontLabel.textContent=step.label;
+      fontLabel.parentElement.setAttribute("aria-label","글자 크기 변경 · 현재 "+step.label);
+    }
+  }
+
+  function cycleFont() {
+    var before=snapshot();
+    state.fs = ((state.fs == null ? 1 : state.fs) + 1) % FONT_STEPS.length;
+    write();
+    applyFont();
+    restore(before);remember();
+
+  }
+
+  /* ── 밝게 / 어둡게 ─────────────────────────────────────── */
+
+  var themeLabel = document.querySelector('[data-label="theme"]');
+  var themeIcon = document.querySelector('[data-icon="theme"]');
+
+  function systemDark() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function effectiveDark() {
+    if (state.theme === "dark") return true;
+    if (state.theme === "light") return false;
+    return systemDark();
+  }
+
+  function applyTheme() {
+    if (state.theme) document.documentElement.setAttribute("data-theme", state.theme);
+    else document.documentElement.removeAttribute("data-theme");
+    var dark = effectiveDark();
+    if (themeLabel) themeLabel.textContent = dark ? "밝게" : "어둡게";
+    if (themeIcon) themeIcon.textContent = dark ? "밝게" : "어둡게";
+  }
+
+  function toggleTheme() {
+    state.theme = effectiveDark() ? "light" : "dark";
+    write();
+    applyTheme();
+    toast(state.theme === "dark" ? "어두운 화면" : "밝은 화면");
+  }
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onScheme = function () { if (!state.theme) applyTheme(); };
+    if (mq.addEventListener) mq.addEventListener("change", onScheme);
+    else if (mq.addListener) mq.addListener(onScheme);
+  }
+
+  /* ── 진도 지우기 ───────────────────────────────────────── */
+
+  function resetProgress() {
+    if (!window.confirm("읽은 표시와 체크리스트를 모두 지울까요?\n(글자 크기와 화면 설정은 그대로 둡니다)")) return;
+    state.read = [];
+    state.tasks = {};
+    delete state.last;
+    positions={}; delete state.positions;
+    write();
+    paintRead();
+    panels.forEach(function (panel) {
+      [].slice.call(panel.querySelectorAll(".task-list-item-checkbox")).forEach(function (box) {
+        box.checked = false;
+        box.closest(".task-list-item").classList.remove("is-done");
+      });
+    });
+    visit(0,{pos:0,replace:true,reset:true});toast("진도를 지웠습니다");
+  }
+
+  /* ── 전체 검색 ─────────────────────────────────────────── */
+
+  var searchEl = document.querySelector(".search");
+  var searchInput = document.querySelector(".search-input");
+  var searchResults = document.querySelector(".search-results");
+  var index = null;
+
+  function buildIndex() {
+    if (index) return index;
+    index = [];
+    panels.forEach(function (panel, di) {
+      var section=null;
+      panel.querySelectorAll('h1,h2,h3,p,li,summary,.prompt-label,.prompt-body,td,th,blockquote').forEach(function(el,j){
+        if(el.closest('.toc')||el.querySelector('li,p'))return;
+        if(!el.id)el.id=panel.id+'-text'+j;
+        if(el.matches('h2,h3'))section={id:el.id,text:el.textContent.trim()};
+        var text = el.textContent.replace(/\s+/g, " ").trim();
+        if (text.length < 2) return;
+        index.push({
+          day: di,
+          tab: panel.dataset.tab,
+          section: section,
+          text: text,
+          el: el
+        });
+      });
+    });
+    return index;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function snippet(text, query) {
+    var at = text.toLowerCase().indexOf(query);
+    var from = Math.max(0, at - 34);
+    var to = Math.min(text.length, at + query.length + 74);
+    var head = (from > 0 ? "… " : "") + text.slice(from, at);
+    var hit = text.slice(at, at + query.length);
+    var tail = text.slice(at + query.length, to) + (to < text.length ? " …" : "");
+    return escapeHtml(head) + '<mark class="hit">' + escapeHtml(hit) + "</mark>" + escapeHtml(tail);
+  }
+
+  function runSearch(raw) {
+    var query = raw.trim().toLowerCase();
+    if (!query) {
+      searchResults.innerHTML = '<p class="search-hint">찾을 낱말을 입력하세요.</p>';
+      return;
+    }
+
+    var hits = buildIndex().filter(function (entry) {
+      return entry.text.toLowerCase().indexOf(query) !== -1;
+    }).slice(0, 40);
+
+    if (!hits.length) {
+      searchResults.innerHTML = '<p class="search-empty">"' + escapeHtml(raw) + '" 를 찾지 못했습니다.</p>';
+      return;
+    }
+
+    searchResults.innerHTML = "";
+    hits.forEach(function (entry, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "search-item";
+      var where = entry.tab + (entry.section ? " › " + entry.section.text : "");
+      btn.innerHTML =
+        '<span class="search-where">' + escapeHtml(where) + "</span>" +
+        '<span class="search-snippet">' + snippet(entry.text, query) + "</span>";
+      btn.addEventListener("click", function () { gotoHit(entry); });
+      searchResults.appendChild(btn);
+      if (i === 0) btn.dataset.first = "1";
+    });
+  }
+
+  function gotoHit(entry) {
+    closeSearch();
+    visit(entry.day,{target:entry.el});
+    entry.el.tabIndex=-1;
+    entry.el.focus({preventScroll:true});
+  }
+  var returnFocus;
+  function openSearch() {
+    if(!searchEl.hidden)return;
+    returnFocus=document.activeElement;
+    tabsWrap.open=false;
+    searchEl.hidden=false;
+    document.body.style.overflow="hidden";
+    searchInput.value="";runSearch("");searchInput.focus();
+  }
+  function closeSearch() {
+    searchEl.hidden=true;document.body.style.overflow="";
+    if(returnFocus)returnFocus.focus({preventScroll:true});
+  }
+  var debounce;
+  searchInput.addEventListener('input',()=>{
+    clearTimeout(debounce);debounce=setTimeout(()=>runSearch(searchInput.value),80);
+  });
+  searchInput.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.isComposing){
+      e.preventDefault();clearTimeout(debounce);runSearch(searchInput.value);
+      var first=searchResults.querySelector('.search-item');if(first) first.click();
+    }
+  });
+  document.querySelector('.search-close').addEventListener('click',closeSearch);
+  searchEl.addEventListener('click',e=>{if(e.target===searchEl)closeSearch()});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      if(!searchEl.hidden)closeSearch();
+      else if(tabsWrap.open){tabsWrap.open=false;tabsWrap.querySelector('summary').focus()}
+      else if(!menuEl.hidden)setMenu(false);
+      return;
+    }
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){
+      e.preventDefault();openSearch();return;
+    }
+    if(!searchEl.hidden){
+      if(e.key==='Tab'){
+        var list=Array.from(searchEl.querySelectorAll('input,button'));
+        var j=list.indexOf(document.activeElement);
+        e.preventDefault();list[(j+(e.shiftKey?-1:1)+list.length)%list.length].focus();
+      }
+      return;
+    }
+    if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,textarea'))return;
+    if(e.key==='/'){e.preventDefault();openSearch()}
+    if(tabsWrap.open && tabsWrap.contains(e.target) && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+      e.preventDefault();
+      var start=pills.indexOf(e.target);
+      pills[start<0?current:(start+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)+ids.length)%ids.length].focus();
+    }
+  });
+
+    // Include collapsed instructions in print, then restore the reading state.
+  var printDetails = [];
+  window.addEventListener("beforeprint", function () {
+    printing=true;
+    if (printDetails.length) return;
+    printDetails = Array.from(document.querySelectorAll("details:not([open])"));
+    printDetails.forEach(function (el) { el.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    printDetails.forEach(function (el) { el.open = false; });
+    printDetails = [];printing=false;
+  });
+
+  /* ── 시작 ──────────────────────────────────────────────── */
+
+  applyFont();
+  applyTheme();
+  paintRead();
+  buildIndex();
+  var nav=performance.getEntriesByType('navigation')[0];
+  loadLocation(nav && nav.type!=='navigate');
+})();
+
+</script>
+</body>
+</html>
