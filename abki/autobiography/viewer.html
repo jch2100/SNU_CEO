@@ -178,6 +178,7 @@
       background: rgba(7, 20, 33, .9);
       backdrop-filter: blur(10px);
     }
+    .controls[hidden] { display: none; }
     .controls button { min-width: 44px; min-height: 44px; border: 1px solid rgba(255, 255, 255, .24); background: transparent; cursor: pointer; }
     .controls button:hover { border-color: var(--brass); background: rgba(255, 255, 255, .08); }
     #pageCount { min-width: 88px; font-size: 13px; text-align: center; }
@@ -654,6 +655,7 @@
         maxHeight,
         showCover: true,
         usePortrait: true,
+        useMouseEvents: !(compact && id === "an-seon-hui"),
         mobileScrollSupport: !compact,
         maxShadowOpacity: .32,
         flippingTime: 700,
@@ -752,11 +754,42 @@
       }
     }
 
+    function enableReadingGestures() {
+      const controls = document.querySelector(".controls");
+      let start;
+      bookRoot.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button !== 0 || event.target.closest("a, button")) {
+          start = null;
+          return;
+        }
+        start = { x: event.clientX, y: event.clientY, id: event.pointerId, moved: false };
+        bookRoot.setPointerCapture(event.pointerId);
+      });
+      bookRoot.addEventListener("pointermove", event => {
+        if (start?.id === event.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10)
+          start.moved = true;
+      });
+      bookRoot.addEventListener("pointerup", event => {
+        if (start?.id !== event.pointerId) return;
+        const dx = event.clientX - start.x, dy = event.clientY - start.y;
+        if (!start.moved && Math.hypot(dx, dy) <= 10) controls.hidden = !controls.hidden;
+        else if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) pageFlip.flipNext();
+          else pageFlip.flipPrev();
+        }
+        start = null;
+      });
+      bookRoot.addEventListener("pointercancel", () => { start = null; });
+    }
+
     document.getElementById("openBook").addEventListener("click", () => {
       document.getElementById("intro").classList.add("hidden");
       document.getElementById("scene").classList.add("active");
       if (isCompactViewport() && cohort === "ABKI") initMobileReader();
-      else initPageFlip();
+      else {
+        initPageFlip();
+        if (document.body.classList.contains("compact-flip") && id === "an-seon-hui") enableReadingGestures();
+      }
     });
     document.getElementById("prev").addEventListener("click", () => {
       if (pageFlip) pageFlip.flipPrev();
