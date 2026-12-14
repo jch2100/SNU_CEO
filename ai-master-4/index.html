@@ -1022,6 +1022,11 @@ code {
 #week05 .prompt-body,#week06 .prompt-body,.look-choice .prompt-body{max-height:12em;overflow:auto}
 .prose a[download]{display:inline-block;padding:8px 2px;min-height:44px}
 .print-portraits { display: none; }
+#mobile-pdf { display:none; }
+@media screen and (pointer:coarse), screen and (max-width:600px) {
+  .footer [data-act="print"] { display:none; }
+  #mobile-pdf { display:inline-flex; align-items:center; min-height:44px; }
+}
 @media print {
   .launch,.welcome,.step-controls,.look-grid,.home-link { display:none!important; }
   .invest-step[hidden],.look-choice[hidden] { display:block!important; }
@@ -1086,6 +1091,11 @@ code {
               aria-controls="week09" aria-selected="false">
         <span class="pill-text">9주차 · 모교 특강 발표</span>
       </button>
+      <button class="pill" type="button" role="tab"
+              id="tab-week10" data-target="week10"
+              aria-controls="week10" aria-selected="false">
+        <span class="pill-text">10주차 · 내 소개 웹페이지</span>
+      </button>
     </nav>
   </details>
   <button type="button" class="quick" data-act="font" aria-label="글자 크기 변경">글자<span data-label="font">보통</span></button>
@@ -1101,7 +1111,7 @@ code {
     <button id="choose-week" type="button" aria-expanded="false">주차 선택</button>
     <button id="resume-week" type="button" hidden>지난 실습 이어하기</button>
     <div id="welcome-weeks" hidden>
-    <button type="button" data-open-week="0">1주차 · 내 소개 카드 만들기</button><button type="button" data-open-week="1">2주차 · 거래처 미팅 메모</button><button type="button" data-open-week="2">3주차 · 내 프로필 사진 만들기</button><button type="button" data-open-week="3">4주차 · 고마운 사람에게 전할 노래</button><button type="button" data-open-week="4">5주차 · 내 자서전 초안 만들기</button><button type="button" data-open-week="5">6주차 · 나만의 멘토 만들기</button><button type="button" data-open-week="6">7주차 · 내 투자 판단표 만들기</button><button type="button" data-open-week="7">8주차 · 5년과 10년 계획</button><button type="button" data-open-week="8">9주차 · 모교 특강 발표</button>
+    <button type="button" data-open-week="0">1주차 · 내 소개 카드 만들기</button><button type="button" data-open-week="1">2주차 · 거래처 미팅 메모</button><button type="button" data-open-week="2">3주차 · 내 프로필 사진 만들기</button><button type="button" data-open-week="3">4주차 · 고마운 사람에게 전할 노래</button><button type="button" data-open-week="4">5주차 · 내 자서전 초안 만들기</button><button type="button" data-open-week="5">6주차 · 나만의 멘토 만들기</button><button type="button" data-open-week="6">7주차 · 내 투자 판단표 만들기</button><button type="button" data-open-week="7">8주차 · 5년과 10년 계획</button><button type="button" data-open-week="8">9주차 · 모교 특강 발표</button><button type="button" data-open-week="9">10주차 · 내 소개 웹페이지</button>
     </div>
   </section>
   
@@ -1758,6 +1768,47 @@ DOCX를 내려받아 읽고 수정하는 단계까지 안내합니다. 사용자
 
     </article>
   </section>
+  <section class="day" id="week10" role="tabpanel" aria-labelledby="tab-week10"
+           data-tab="10주차 · 내 소개 웹페이지" data-minutes="3" hidden>
+    <article class="prose">
+<section class="hero"><p class="eyebrow">AI 마스터 4기 · 10주차<span class="readtime">약 3분</span></p><h1 class="hero-title">명함에 넣을 내 소개 웹페이지</h1></section>
+
+<nav class="toc"><p class="toc-label">이 장의 목차</p><ol><li class="toc-l2"><a href="#week10-s1">내 일과 경험을 한 문장으로</a></li><li class="toc-l2"><a href="#week10-s2">첫 화면 고르기</a></li><li class="toc-l2"><a href="#week10-s3">내 웹페이지 주소 확인하기</a></li></ol></nav>
+
+<h2 id="week10-s1">내 일과 경험을 한 문장으로</h2>
+<p>ChatGPT 새 채팅에서 <strong>Work</strong>를 선택하세요. 휴대폰은 입력창을 누르고, 표시된 <strong>모델 이름 → Work</strong>를 누르세요.</p>
+<p>입력창에 <strong>@Sites</strong>를 쓰고 목록에서 <strong>Sites</strong>를 선택하세요. 아래 문장을 복사해 그 입력창에 붙여넣으세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">내 소개 문구와 원고 만들기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">제 일과 경험을 담은 개인 브랜딩 웹페이지를 함께 준비해 주세요. 먼저 “어떤 일을 하시는 분으로 자신을 소개하고 싶으세요?”라고 물어 주세요. 제 답을 듣고 일하는 기준, 그 기준이 드러난 실제 경험, 보여 주고 싶은 작업을 한 번에 하나씩 물어 주세요. 질문 수는 정하지 말고 이미 답한 내용은 건너뛰세요.
+
+제가 가져온 사진이 있다면 지금 첨부할 수 있도록 안내해 주세요. 어떤 장면인지, 페이지에 써도 되는지 물어 주세요. 사진이 없으면 글로 진행하세요.
+
+제 답이 충분하거나 제가 정리를 요청하면, 제가 쓴 표현으로 브랜딩 메시지 두 문장을 제안하세요. 각각 어떤 경험에서 나온 말인지 짚고, 어느 표현을 살리거나 바꾸고 싶은지 물어 주세요. 제 답을 반영해 한 문장으로 다듬고 제가 직접 확정할 때까지 기다려 주세요.
+
+메시지를 확정하면 그 문장을 첫 화면에 놓고, 하는 일과 실제 경험을 담은 본문 초안을 보여 주세요. 쓸 사진과 설명도 함께 확인해 주세요. 제가 말하지 않은 사실은 빼 주세요. 제 수정을 반영해 원고 전체를 보여 주고 내용 확정을 기다리세요. 디자인은 다음 요청에서 시작해 주세요.</pre></div>
+<p>질문에 하나씩 답하세요. 소개 문구 두 개 중 마음에 드는 표현을 골라 고치세요. 본문까지 읽고 맞으면 **“이 원고로 확정합니다”**라고 보내세요.</p>
+<h2 id="week10-s2">첫 화면 고르기</h2>
+<p>원고를 확정한 <strong>같은 채팅</strong>에 아래 문장을 보내세요.</p>
+<div class="prompt"><div class="prompt-head"><span class="prompt-label">내 글로 시안 두 개 만들기</span><button class="copy-btn" type="button">복사</button></div><pre class="prompt-body">이 대화에서 제가 확정한 브랜딩 메시지와 원고, 사용하기로 한 사진으로 모바일 첫 화면 시안 A와 B를 만들어 주세요. 두 안에 같은 이름과 문장, 같은 사진을 사용하세요. 사진을 쓰기로 했는데 첨부 파일을 볼 수 없다면 먼저 다시 올려 달라고 하세요. 사진 없이 확정했으면 두 안 모두 글로 구성하세요.
+
+두 안을 같은 휴대폰 화면 크기로 실제로 볼 수 있게 보여 주세요. A는 메시지가 먼저 읽히게, B는 사진이 먼저 눈에 들어오게 구성하세요. 사진이 없으면 B는 확정 문장 속 핵심 표현을 강조하세요. 제가 참고 주소와 마음에 든 점을 덧붙였다면 그 특징도 반영하세요.
+
+지금은 첫 화면만 만드세요. 두 시안을 이미지로 보여 주거나, 열면 두 화면을 바로 비교할 수 있는 미리보기를 주세요. 제가 직접 본 뒤 A 또는 B를 고를 때까지 기다려 주세요.
+
+제가 고르면 선택한 첫 화면을 그대로 살리고, 그 아래에 확정한 본문과 사진을 이어서 Sites 전체 페이지를 만들어 주세요. 완성된 페이지를 미리보기로 보여 주세요.</pre></div>
+<p>두 시안을 열어 보고 **“A로 전체 페이지를 만들어 주세요”**처럼 답하세요. 완성된 미리보기에서 내 이름, 소개 문구와 사진을 확인하세요.</p>
+<h2 id="week10-s3">내 웹페이지 주소 확인하기</h2>
+<p>미리보기만 보이면 같은 채팅에 **“이 페이지를 Sites에 배포하고 주소를 알려 주세요”**라고 보내세요.</p>
+<details><summary>웹주소의 앞부분을 바꾸고 싶어요</summary>
+<p><strong>노트북</strong>에서는 왼쪽 메뉴의 <strong>더 보기 → 사이트</strong>에서 내 사이트의 <strong>⋯ → 설정 → 일반 → URL 변경</strong>을 누르세요.</p>
+<p><strong>휴대폰</strong>에서는 <strong>더 보기 → Sites → 내 소유</strong>에서 내 사이트를 열고 <strong>사이트 편집</strong>을 누르세요. 대화에 원하는 주소 이름을 알려 주세요.</p>
+</details>
+<p>명함에 넣으려면 외부에 보여 줄 내용인지 먼저 확인하세요. 사이트의 <strong>공유 → 전체 공개(인터넷 사용자 누구나) → 게시</strong>를 누르세요. <strong>링크 복사</strong>를 눌러 Chrome의 <strong>새 시크릿 창</strong>에서 열어 보세요.</p>
+<ul class="contains-task-list">
+<li class="task-list-item enabled"><input class="task-list-item-checkbox"  type="checkbox"> 로그인하지 않은 창에서 내 소개 페이지가 열리고, 명함에 넣을 주소를 복사했습니다.</li>
+</ul>
+
+    </article>
+  </section>
 
   <nav class="pager">
     <button class="pager-btn" type="button" data-act="top">맨 위로 ↑</button>
@@ -1769,6 +1820,7 @@ DOCX를 내려받아 읽고 수정하는 단계까지 안내합니다. 사용자
   <a class="home-link" href="./">교재 표지로</a>
   <div class="footer-actions">
     <button class="footer-print-btn" type="button" data-act="print">전체 교재 출력 / PDF 저장</button>
+    <a id="mobile-pdf" class="footer-print-btn" href="pdf/all.pdf">전체 교재 PDF 열기</a>
   </div>
   <p>경영자를 위한 AI 마스터 4기</p>
 </footer>
@@ -1798,6 +1850,7 @@ DOCX를 내려받아 읽고 수정하는 단계까지 안내합니다. 사용자
 <div class="toast" role="status" aria-live="polite"></div>
 
 <script>
+
 window.__WB_KEY__ = "\uacbd\uc601\uc790\ub97c \uc704\ud55c AI \ub9c8\uc2a4\ud130 4\uae30|9";
 /* ============================================================
    강의 웹교재 — 동작 스크립트
@@ -1922,6 +1975,9 @@ window.__WB_KEY__ = "\uacbd\uc601\uc790\ub97c \uc704\ud55c AI \ub9c8\uc2a4\ud130
     tabsWrap.open=false;
     document.body.classList.remove('at-cover');
     document.querySelector('[data-act="print"]').textContent=(i+1)+'주차만 출력 / PDF 저장';
+    const pdf=document.getElementById('mobile-pdf');
+    pdf.href='pdf/'+ids[i]+'.pdf';
+    pdf.textContent=(i+1)+'주차 PDF 열기';
     document.getElementById('welcome').hidden=true;
     current=i;
     if(ids[i]==='week07'){
@@ -2014,6 +2070,8 @@ window.__WB_KEY__ = "\uacbd\uc601\uc790\ub97c \uc704\ud55c AI \ub9c8\uc2a4\ud130
       current=-1;
       document.body.classList.add('at-cover');
       document.querySelector('[data-act="print"]').textContent='전체 교재 출력 / PDF 저장';
+      document.getElementById('mobile-pdf').href='pdf/all.pdf';
+      document.getElementById('mobile-pdf').textContent='전체 교재 PDF 열기';
       document.getElementById('welcome').hidden=false;
       panels.forEach(panel=>panel.hidden=true);
       document.getElementById('resume-week').hidden=!ids.includes(state.last);
