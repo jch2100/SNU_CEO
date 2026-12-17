@@ -77,6 +77,8 @@ h3{font-size:clamp(22px,2.05vw,36px);font-weight:400;line-height:1.5;margin:0;te
 .comparison dt{color:#efd1a5;font-size:clamp(15px,1.2vw,20px)}
 .comparison dt span{display:inline-block}
 .comparison dd{margin:0;padding:12px clamp(8px,2vw,18px);border-radius:21px 21px 2px 21px;background:#48301f;font-size:clamp(16px,1.2vw,20px);text-wrap:balance}
+.comparison dd span{display:block;overflow-wrap:anywhere}
+.comparison dd span+span{margin-top:.75em}
 .comparison dl div:last-child dd{background:#efd1a5;color:#28190d}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:65px}
 .skills h3:before{content:"";display:block;width:48px;height:48px;border-radius:50%;margin:auto auto 20px;border:1px solid #edc088;background:radial-gradient(#f3ca91 12%,transparent 15%)}
@@ -167,8 +169,8 @@ footer span{color:#f8ebd8;font-size:17px}
 <div class="step"><b>03</b><div class="comparison">
 <h3>똑같이 지시해도 결과는 얼마나 달라질까요?</h3>
 <dl>
-<div><dt>일반 AI</dt><dd>납기가 늦어진다고 거래처에 문자 써줘.</dd></div>
-<div><dt><span>나를 이해한</span> <span>에이전트</span></dt><dd>납기가 늦어진다고 거래처에 문자 써줘.</dd></div>
+<div><dt>일반 AI</dt><dd><span>최근 7일간 주고받은 메일을 보고 주요 업무를 우선순위대로 정리해 줘.</span> <span>내가 아직 답하지 않은 메일 중 회신이 필요한 건은 어떤 입장으로 답하면 좋을지 이유와 함께 제안해 줘.</span></dd></div>
+<div><dt><span>나를 이해한</span> <span>에이전트</span></dt><dd><span>최근 7일간 주고받은 메일을 보고 주요 업무를 우선순위대로 정리해 줘.</span> <span>내가 아직 답하지 않은 메일 중 회신이 필요한 건은 어떤 입장으로 답하면 좋을지 이유와 함께 제안해 줘.</span></dd></div>
 </dl>
 <p>같은 한마디가 얼마나 큰 차이를 만드는지 현장에서 직접 보여드립니다.</p>
 </div></div>
