@@ -71,9 +71,13 @@ figcaption span{display:block;font:3.8cqw sans-serif}
 .step b{font:italic clamp(28px,4vw,66px) Georgia}
 h3{font-size:clamp(22px,2.05vw,36px);font-weight:400;line-height:1.5;margin:0;text-wrap:balance}
 .step p{margin:0}
-.phone{margin:3em auto 0;max-width:490px;border-radius:36px;border:1px solid #aa8860;padding:26px;background:#140e09}
-.phone p{padding:12px 18px;border-radius:21px 21px 2px 21px;background:#48301f;margin-top:10px;font-size:clamp(16px,1.2vw,20px)}
-.phone p:last-child{background:#efd1a5;color:#28190d}
+.comparison{grid-column:2/-1}
+.comparison dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,28px);margin:1.5em 0}
+.comparison dl div{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:10px}
+.comparison dt{color:#efd1a5;font-size:clamp(15px,1.2vw,20px)}
+.comparison dt span{display:inline-block}
+.comparison dd{margin:0;padding:12px clamp(8px,2vw,18px);border-radius:21px 21px 2px 21px;background:#48301f;font-size:clamp(16px,1.2vw,20px);text-wrap:balance}
+.comparison dl div:last-child dd{background:#efd1a5;color:#28190d}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:65px}
 .skills h3:before{content:"";display:block;width:48px;height:48px;border-radius:50%;margin:auto auto 20px;border:1px solid #edc088;background:radial-gradient(#f3ca91 12%,transparent 15%)}
 .skills div:nth-child(2) h3:before{background:linear-gradient(90deg,#edc088 50%,transparent 50%)}
@@ -91,6 +95,7 @@ footer span{color:#f8ebd8;font-size:17px}
  html:not(.still) img{animation-name:drift}
 }
 @media(max-width:850px){
+ .comparison dt span{display:block}
  header{height:58px;padding:0 4vw}
  strong{font-size:18px}nav{gap:12px}a,button{font-size:12px;padding:5px 8px}
  .split,.skills,.step{display:block}
@@ -159,8 +164,14 @@ footer span{color:#f8ebd8;font-size:17px}
 <div class="program">
 <div class="step"><b>01</b><h3>한 명의 사업자와 여섯 명의 AI 직원</h3><p>견적서 작성과 계산서 발행부터 콘텐츠 제작과 업무 관리까지, 제가 AI 직원들과 일하는 모습을 직접 보여드립니다.</p></div>
 <div class="step"><b>02</b><h3>내게도 이런 직원이 있다면?</h3><p>시간이 모자라 자꾸 뒤로 미뤄둔 일을 떠올려 보세요. 그중 AI 직원에게 가장 먼저 맡기고 싶은 일을 찾습니다.</p></div>
-<div class="step"><b>03</b><h3>AI가 나를 이해하면 결과가 어떻게 달라질까?</h3><div><p>스마트폰에 같은 일을 두 번 말로 맡겨봅니다. 내 상황과 업무 방식, 판단 기준을 알려주기 전과 후의 결과를 비교합니다.</p>
-<div class="phone"><small>예시 · 거래처에 보낼 안내</small><p>납기가 늦어진다고 거래처에 문자 써줘.</p><p>나는 가구를 제작해. 단골 매장에 보낼 문자야. 평소처럼 사과부터 하고, 확정된 일정만 알려줘. 금요일 출고는 확정됐고 도착일은 아직 몰라.</p></div></div></div>
+<div class="step"><b>03</b><div class="comparison">
+<h3>똑같이 지시해도 결과는 얼마나 달라질까요?</h3>
+<dl>
+<div><dt>일반 AI</dt><dd>납기가 늦어진다고 거래처에 문자 써줘.</dd></div>
+<div><dt><span>나를 이해한</span> <span>에이전트</span></dt><dd>납기가 늦어진다고 거래처에 문자 써줘.</dd></div>
+</dl>
+<p>같은 한마디가 얼마나 큰 차이를 만드는지 현장에서 직접 보여드립니다.</p>
+</div></div>
 <div class="step"><b>04</b><h3>우리 회사에는 어떻게 도입해야 할까?</h3><p>AI에게 제공할 정보와 보호할 정보를 나눕니다. 어디까지 맡기고 무엇을 직접 확인할지도 정해봅니다.</p></div>
 </div><div class="center" style="margin-inline:auto">
 <p class="program-note">한 주 사이에도 새 AI 에이전트가 등장하는 만큼, 1월 실습 도구와 세부 내용은 달라질 수 있습니다.<em>변하지 않는 핵심은 AI에 맡길 일을 찾고, 내 말로 요청하고, 결과를 직접 판단하는 힘입니다.</em></p>
