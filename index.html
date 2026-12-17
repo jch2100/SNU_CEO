@@ -24,11 +24,16 @@ a,button{color:inherit;text-decoration:none;background:none;border:0;cursor:poin
 button{color:#dbcbb6}
 a{border:1px solid #fff5dc70;border-radius:40px;padding:8px 18px;background:#100b0880}
 a:hover,button:hover{color:#ffd391;border-color:currentColor}
-figure{position:sticky;top:0;height:100svh;overflow:hidden;margin:0 0 -100svh;pointer-events:none;background:radial-gradient(circle at 70% 50%,#25190f,transparent 50%)}
+figure{background:radial-gradient(circle at 70% 50%,#25190f,transparent 50%)}
 #art{width:min(60vw,108svh);aspect-ratio:1;position:absolute;left:70%;top:50%;transform:translate(-50%,-50%)}
 img,canvas{position:absolute;width:100%;height:100%}
 img{mask-image:linear-gradient(90deg,transparent,#000 26%,#000 96%,transparent);filter:brightness(.87)}
-section{height:100svh;position:relative;display:flex;align-items:center;padding-left:8vw;width:50%;pointer-events:none}
+section{display:flex;align-items:center;padding-left:8vw;width:50%}
+main{display:grid;grid-template-rows:400svh 100svh}
+main>figure,main>section{grid-area:1/1/3/2;align-self:start;position:sticky;top:0;height:100svh;margin:0;overflow:hidden;pointer-events:none}
+main>section{opacity:0;mask-image:linear-gradient(transparent 7%,black 18%,black 95%,transparent)}
+main>section:first-of-type{opacity:1}
+#dates{grid-area:2/1}
 article{width:100%}
 small{display:block;color:#e2b77e;letter-spacing:.12em;font-size:14px;margin-bottom:26px}
 h1,h2{font:400 clamp(32px,3.75vw,72px)/1.37 "NanumMyeongjo","나눔명조","AppleMyungjo","Batang",serif;letter-spacing:-.065em;margin:0}
@@ -37,8 +42,8 @@ em{font-style:normal;color:#f0ca94}
 p{color:#d2c6b9;font-size:clamp(16px,1.25vw,21px);line-height:1.85;margin:30px 0 0}
 aside{position:absolute;bottom:6%;font:12px Georgia;letter-spacing:.18em;color:#cdb496;display:flex;align-items:center;gap:16px}
 aside:before{content:"";background:currentColor;width:46px;height:1px}
-#dates h2{font-size:clamp(29px,3vw,60px)}
-#dates b{display:block;color:#f0ca94;font-weight:500;margin-bottom:8px}
+.schedule h2{font-size:clamp(29px,3vw,60px)}
+.schedule b{display:block;color:#f0ca94;font-weight:500;margin-bottom:8px}
 footer{border-top:1px solid #dbc69a42;padding-block:54px;gap:24px;color:#b9aa98;font-size:14px}
 footer span{color:#f8ebd8;font-size:17px}
 .sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
@@ -52,12 +57,13 @@ small{font-size:12px;margin-bottom:2svh}
 h1,h2{font-size:min(7.65vw,4.3svh)}
 p{font-size:min(4vw,2.2svh);margin-top:2.5svh;line-height:1.65}
 aside{bottom:4%;left:50%;translate:-50% 0;font-size:10px}
-#dates h2{font-size:min(7vw,3.9svh)}#dates p{margin-top:1.5svh}
+main>section{mask-image:linear-gradient(transparent 53%,black 55%,black 96%,transparent)}
+.schedule h2{font-size:min(7vw,3.9svh)}.schedule p{margin-top:1.5svh}
 footer{flex-direction:column;text-align:center;padding-block:38px}
 }
 @media(max-height:560px) and (orientation:landscape){
 #art{left:70%;top:50%;width:min(60vw,96svh)}section{width:48%;padding:0 0 0 5vw;align-items:center;text-align:left}
-header{height:52px}h1,h2,#dates h2{font-size:5.5svh}p,small{font-size:3.6svh;margin:10px 0}aside{display:none}
+header{height:52px}h1,h2,.schedule h2{font-size:5.5svh}p,small{font-size:3.6svh;margin:10px 0}aside{display:none}
 }
 </style>
 <header><strong>CEO<i>·</i>AI</strong><nav><button aria-pressed="false">동작 줄이기</button><a href="#dates">연간 일정 ↓</a></nav></header>
@@ -72,7 +78,8 @@ header{height:52px}h1,h2,#dates h2{font-size:5.5svh}p,small{font-size:3.6svh;mar
 <p>“고객을 만나러 가는 길에, 지난번 약속을<br>AI가 먼저 짚어주면 어떨까?”<br>평소 마음에 걸리던 일 하나면 충분합니다.</p></article></section>
 <section><article><small>03　 휴대폰 실습</small><h2>생각을 말하면,<br><em>결과가 손안에.</em></h2>
 <p>떠오른 생각을 휴대폰에 말해보세요.<br>바로 실행하고, 쓸 만한지 직접 판단합니다.<br>매월 온라인 교재로 다시 해볼 수 있습니다.</p></article></section>
-<section id="dates"><article><small>2027　 연간 일정</small><h2>열두 번의 목요일 저녁</h2>
+<span id="dates" aria-hidden="true"></span>
+<section class="schedule"><article><small>2027　 연간 일정</small><h2>열두 번의 목요일 저녁</h2>
 <p>호암교수회관　18:00 – 20:30</p>
 <p><b>1월 14일　개인 AI 에이전트 시대</b>AI가 무엇이든 해준다면<br>무엇을 시키시겠습니까?</p>
 <p>첫 실습에서 아이디어 하나를 말로 구체화합니다.</p>
@@ -108,8 +115,8 @@ function draw(p){
   c.globalAlpha=clamp(p*3)*(k===0?.95:(.11+.38*u**3)*(1-year));
   if(!c.globalAlpha)continue;
   c.lineWidth=k===0?2:1.15;c.beginPath();
-  for(let j=0;j<=400;j++){
-   const t=tau*j/400,s=Math.sin(t),a=Math.cos(t);
+  for(let j=0;j<=256;j++){
+   const t=tau*j/256,s=Math.sin(t),a=Math.cos(t);
    let r=344+flow*(58*Math.sin(3*t+shift)-138*u+38*Math.sin(2*t-shift))
      +idea*(-320*u+65*Math.sin(tau*u+2*t+p)*Math.sin(Math.PI*u))
      +voice*(-49+32*Math.cos(20*t+shift)*s*s-33*u)+year*22;
@@ -137,20 +144,34 @@ function draw(p){
  }
 }
 // Scroll and accessibility
+let step,distances,last;
 function render(){
  frame=0;
- const n=clamp(scrollY/(4*sections[0].offsetHeight))*4;
- const p=reduced?Math.round(n):Math.floor(n)+smooth((n%1-.12)/.76);
+ const n=clamp(scrollY/(4*step))*4;
+ const index=Math.floor(n);
+ const t=reduced?Math.round(n-index):smooth((n-index-.1)/.8);
+ const p=index+t;
+ if(p===last)return;
+ last=p;
  sections.forEach((s,i)=>{
-  const diff=Math.abs(n-i);
-  s.style.opacity=reduced?Number(diff<.5 || (diff===.5 && i>n)):1-smooth((diff-.24)*3.8);
-  for(const el of s.children)el.style.transform='translateY('+((n-i)*(reduced?100:94))+'svh)';
+  const diff=i-p;
+  s.style.opacity=1-smooth((Math.abs(diff)-.22)/.78);
+  if(Math.abs(diff)<1)s.firstElementChild.style.transform='translateY('+(diff*(distances[index]||0))+'px)';
  });
+ sections[0].lastElementChild.style.opacity=1-smooth(p*4);
  draw(p);
 }
 function resize(){
- size=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));
- canvas.width=canvas.height=size;c.setTransform(size/1000,0,0,size/1000,size/2,size/2);render();
+ step=sections[0].getBoundingClientRect().height;
+ // Measure at rest, independent of the current translation.
+ const articles=sections.map(s=>s.firstElementChild);
+ distances=articles.slice(1).map((next,i)=>{
+  const prev=articles[i];
+  return prev.offsetTop+prev.offsetHeight-next.offsetTop+step*.045;
+ });
+ const pixels=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio));
+ if(size!==pixels)canvas.width=canvas.height=size=pixels;
+ last=null;render();
 }
 function motion(value){
  reduced=value;button.setAttribute('aria-pressed',value);
@@ -161,5 +182,6 @@ media.onchange=e=>motion(e.matches);
 addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(render)},{passive:true});
 addEventListener('resize',resize);
 resize();motion(reduced);
+document.fonts.ready.then(resize);
 </script>
 </html>
