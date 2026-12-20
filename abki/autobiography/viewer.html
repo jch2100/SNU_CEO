@@ -333,6 +333,9 @@
     const id = params.get("id");
     const accessKey = new URLSearchParams(location.hash.slice(1)).get("key");
     const cohort = params.get("cohort");
+    const instructorBook = id === "jeong-chan-hun";
+    const scrollEdition = cohort === "ABKI" && !instructorBook;
+    const tapControls = instructorBook || id === "an-seon-hui";
     const bookRoot = document.getElementById("book");
     const measureStage = document.getElementById("measureStage");
     let pageFlip;
@@ -387,7 +390,7 @@
     }
 
     function makeTocPages() {
-      const mobile = window.matchMedia("(max-width: 640px)").matches || (cohort !== "ABKI" && isCompactViewport());
+      const mobile = window.matchMedia("(max-width: 640px)").matches || (!scrollEdition && isCompactViewport());
       const itemsPerPage = mobile ? 8 : (cohort === "ABKI" ? 12 : 13);
       const pages = [];
 
@@ -655,7 +658,7 @@
         maxHeight,
         showCover: true,
         usePortrait: true,
-        useMouseEvents: !(compact && id === "an-seon-hui"),
+        useMouseEvents: !(compact && tapControls),
         mobileScrollSupport: !compact,
         maxShadowOpacity: .32,
         flippingTime: 700,
@@ -714,7 +717,7 @@
 
     async function init() {
       try {
-        if (cohort !== "ABKI" && isCompactViewport()) {
+        if (!scrollEdition && isCompactViewport()) {
           document.body.classList.add("compact-flip");
           document.body.classList.toggle("compact-flip-wide", window.matchMedia("(orientation: landscape)").matches);
           document.body.classList.toggle("compact-flip-narrow", innerWidth <= 340);
@@ -729,6 +732,7 @@
           backLink.textContent = "← 1기 수료 기념관";
         }
         bookData = await loadProtectedBook();
+        if (instructorBook) bookData.quietReading = true;
         if (bookData.quietReading) {
           const backLink = document.getElementById("backLink");
           backLink.classList.add("intro-back");
@@ -785,10 +789,10 @@
     document.getElementById("openBook").addEventListener("click", () => {
       document.getElementById("intro").classList.add("hidden");
       document.getElementById("scene").classList.add("active");
-      if (isCompactViewport() && cohort === "ABKI") initMobileReader();
+      if (isCompactViewport() && scrollEdition) initMobileReader();
       else {
         initPageFlip();
-        if (document.body.classList.contains("compact-flip") && id === "an-seon-hui") enableReadingGestures();
+        if (document.body.classList.contains("compact-flip") && tapControls) enableReadingGestures();
       }
     });
     document.getElementById("prev").addEventListener("click", () => {
